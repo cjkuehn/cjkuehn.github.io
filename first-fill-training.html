@@ -54,7 +54,8 @@ button{cursor:pointer}
 [aria-pressed=true] .sw::after{transform:translateX(12px)}
 .bar{height:3px;background:var(--line)}
 .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red),#ff7a93);transition:width .7s var(--ease)}
-@media(max-width:1060px){.steps span{display:none}.steps .cur span{display:inline}}
+.steps span{display:none}.steps .cur span{display:inline;animation:lblin .35s var(--ease)}
+@keyframes lblin{from{opacity:0;transform:translateX(-4px)}}
 .steps button,.steps b,.brand svg,.lensbtn{flex:none}
 @media(max-width:700px){.brand small{display:none}.steps .cur span{display:none}.lensbtn .lt{display:none}.lensbtn{padding:7px 9px}.steps{justify-content:flex-start}.steps button{padding:8px 5px}}
 @media(max-width:480px){.brand>div{display:none}.top-in{gap:8px}}
@@ -484,7 +485,8 @@ textarea:focus{border-color:var(--red);outline:none;box-shadow:0 0 0 4px color-m
 .steps .cur b{box-shadow:none;animation:none}
 .steps .cur b::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--red);opacity:.35;animation:halo 2.4s ease-in-out infinite;pointer-events:none}
 @keyframes halo{50%{transform:scale(1.18);opacity:0}}
-@media(max-width:1060px){.steps button{padding:0 7px}.steps .cur{padding-right:12px}}
+.steps{justify-content:safe center}.steps button{padding:0 4px}.steps .cur{padding:0 12px 0 7px;margin:0 3px}
+@media(max-width:980px){.lensbtn .lt{display:none}.lensbtn{padding:7px 9px}.brand small{display:none}}
 /* glowing progress bar */
 .bar{position:relative;overflow:visible}
 .bar i{position:relative;background:linear-gradient(90deg,var(--red),#ff7a93 50%,var(--red));background-size:200% 100%;box-shadow:0 0 6px color-mix(in srgb,var(--red) 70%,transparent),0 0 16px 2px color-mix(in srgb,var(--red) 35%,transparent);animation:sheen 2.6s linear infinite}
@@ -1611,14 +1613,38 @@ function finish() {
   if (!RM) confetti();
 }
 function confetti() {
-  const cols = ['#e0234e', '#ff7a93', '#ffffff', '#14161b', '#3dd6a8'];
-  for (let i = 0; i < 70; i++) {
-    const c = document.createElement('i'); c.className = 'cf';
-    c.style.left = Math.random() * 100 + 'vw'; c.style.background = cols[i % cols.length];
-    c.style.setProperty('--dx', (Math.random() * 200 - 100) + 'px'); c.style.setProperty('--r', (Math.random() * 720 - 360) + 'deg');
-    c.style.animationDuration = (1.8 + Math.random() * 1.6) + 's'; c.style.animationDelay = Math.random() * .4 + 's';
-    document.body.appendChild(c); setTimeout(() => c.remove(), 4200);
-  }
+  const old = document.querySelector('canvas.cfx'); if (old) old.remove();
+  const cv = document.createElement('canvas'); cv.className = 'cfx';
+  cv.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:80';
+  document.body.appendChild(cv);
+  const ctx = cv.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const W = innerWidth, H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.scale(dpr, dpr);
+  const cols = ['#e0234e', '#c4173f', '#ff7a93', '#f3a9b9', '#a8d4ff', '#4ea3f5', '#2f6fb0', '#e6f1fb'];
+  const P = [], G = .2, rnd = (a, b) => a + Math.random() * (b - a);
+  const add = (x, y, vx, vy, big) => P.push({x, y, vx, vy, w: rnd(6, 11) * (big || 1), h: rnd(9, 17) * (big || 1), r: rnd(0, 6.3), vr: rnd(-.25, .25), t: rnd(0, 6.3), vt: rnd(.05, .16), c: cols[(Math.random() * cols.length) | 0], s: Math.random() < .14 ? 0 : Math.random() < .3 ? 2 : 1, age: 0, max: rnd(420, 620)});
+  const cannon = (x, ang, n) => { for (let i = 0; i < n; i++) { const a = ang + rnd(-.42, .42), v = H * rnd(.024, .036); add(x, H + 10, Math.cos(a) * v, Math.sin(a) * v); } };
+  const burst = (x, y, n) => { for (let i = 0; i < n; i++) { const a = rnd(0, 6.3), v = rnd(4, 15); add(x, y, Math.cos(a) * v, Math.sin(a) * v - 3, 1.15); } };
+  const plan = [];
+  const t0 = performance.now(), RAIN = 5200;
+  let done = 0;
+  (function frame(now) {
+    const el = now - t0;
+    while (done < plan.length && el >= plan[done][0]) plan[done++][1]();
+    if (el < RAIN) for (let i = 0; i < 3; i++) add(rnd(0, W), -20, rnd(-1, 1), rnd(.5, 2));
+    ctx.clearRect(0, 0, W, H);
+    for (let i = P.length - 1; i >= 0; i--) {
+      const p = P[i];
+      p.vx *= .968; p.vy = (p.vy + G) * (p.vy > 0 ? .94 : .968); p.t += p.vt; p.r += p.vr; p.age++;
+      p.x += p.vx + Math.sin(p.t) * .9; p.y += p.vy;
+      if (p.y > H + 40 || p.age > p.max) { P.splice(i, 1); continue; }
+      ctx.save(); ctx.globalAlpha = Math.min(1, (p.max - p.age) / 50); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.scale(1, Math.cos(p.t)); ctx.fillStyle = p.c;
+      if (p.s === 0) { ctx.beginPath(); ctx.arc(0, 0, p.w / 2, 0, 6.3); ctx.fill(); }
+      else if (p.s === 2) ctx.fillRect(-p.w / 4, -p.h * .9, p.w / 2, p.h * 1.8);
+      else ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      ctx.restore();
+    }
+    if ((P.length || done < plan.length || el < RAIN) && el < 14000) requestAnimationFrame(frame); else cv.remove();
+  })(t0);
 }
 function doReset() {
   try { localStorage.removeItem(KEY); } catch (e) {}
