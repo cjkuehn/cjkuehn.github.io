@@ -327,6 +327,20 @@ th{font-size:13px;color:var(--mut);font-weight:600}
 .tm i{width:8px;height:8px;border-radius:50%;background:#6b7280}
 .live .tm i{background:#3dd6a8;animation:blink 1.2s infinite}
 @keyframes blink{50%{opacity:.3}}
+/* sim decision progress */
+.cprog{display:flex;align-items:center;gap:12px;padding:9px 18px;background:#0b1822;color:#c3cdd8;font:500 12px var(--mono);border-top:1px solid rgb(255 255 255/.06)}
+.cpl{white-space:nowrap;min-width:8.5em}
+.cpl b{color:#fff;font-weight:700}
+.cpseg{flex:1;display:flex;gap:5px}
+.cpseg i{flex:1;height:7px;border-radius:4px;background:rgb(255 255 255/.12);position:relative;transition:background .4s,transform .4s var(--spring)}
+.cpseg i.cur{background:rgb(255 255 255/.32);animation:cpcur 1.4s ease-in-out infinite}
+.cpseg i.s2{background:#2fc596}.cpseg i.s1{background:#f5b544}.cpseg i.s0{background:#ff5c7f}
+.cpseg i.just{animation:cppop .5s var(--spring)}
+.cpk{white-space:nowrap;color:#2fc596;font-weight:600;min-width:5.5em;text-align:right}
+.cpk:empty{visibility:hidden}
+@keyframes cpcur{50%{background:rgb(255 255 255/.6)}}
+@keyframes cppop{0%{transform:scaleY(1)}40%{transform:scaleY(2)}100%{transform:scaleY(1)}}
+@media(max-width:560px){.cpk{display:none}}
 .log{padding:18px;display:flex;flex-direction:column;gap:10px;height:clamp(260px,40vh,440px);overflow-y:auto;scroll-behavior:smooth;background:linear-gradient(var(--card),var(--surf))}
 .msg{max-width:84%;padding:10px 14px;border-radius:16px;font-size:15.5px;animation:msg .4s var(--ease) both}
 @keyframes msg{from{opacity:0;transform:translateY(10px) scale(.98)}}
@@ -651,17 +665,318 @@ h3{font-weight:600;letter-spacing:-.015em}
 .coach .tag{font:700 17px var(--disp)}
 .pf{display:flex;align-items:center;gap:10px}
 .streak{display:inline-flex;align-items:center;gap:4px;margin-left:8px;padding:2px 10px 2px 7px;border-radius:999px;background:linear-gradient(135deg,#ff9f43,#ff4d6d);color:#fff;font:700 12.5px var(--mono);vertical-align:2px;animation:pop .5s var(--spring)}
-.sorthd{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.sorthd{display:flex;align-items:center;justify-content:flex-end;min-height:8px;margin-bottom:12px}
+.qn{grid-column:1/-1;justify-self:center;margin:-8px -20px -4px 0;font:500 12px var(--mono);color:var(--mut);white-space:nowrap}
+.qn b{font-weight:700;color:var(--ink)}
 .cats button{display:inline-flex;align-items:center;justify-content:center;gap:7px}
 .cats button svg{flex:none;opacity:.8}
 .cats .good svg,.cats .bad svg{opacity:1}
-#owners td b{display:inline-flex;align-items:center;gap:8px}
-#owners td b svg{flex:none;color:var(--redt);background:var(--redbg);border-radius:8px;padding:5px;box-sizing:content-box}
-.why{display:flex;gap:12px;align-items:flex-start;margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--t-blue);color:var(--ink)}
+/* who owns the next step: reveal cards */
+.ownbar{display:flex;align-items:center;gap:12px;margin-top:14px;font:500 12.5px var(--mono);color:var(--mut)}
+.opips{display:flex;gap:4px}
+.opips i{width:18px;height:6px;border-radius:3px;background:color-mix(in srgb,var(--ink) 14%,transparent);transition:background .3s,transform .3s var(--spring)}
+.opips i.on{background:var(--red);transform:scaleY(1.3)}
+.ownbar.done{color:var(--redt);font-weight:600}
+.own{display:grid;gap:8px;margin-top:12px}
+.ocard{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:start;width:100%;text-align:left;padding:12px 14px;border-radius:14px;border:1px solid color-mix(in srgb,var(--ink) 10%,transparent);background:light-dark(rgb(255 255 255/.55),rgb(255 255 255/.04));color:inherit;font:inherit;cursor:pointer;transition:transform .3s var(--spring),box-shadow .3s,border-color .2s,background .2s}
+.ocard:hover{transform:translateY(-2px);box-shadow:var(--lift);border-color:color-mix(in srgb,var(--red) 45%,transparent)}
+.ocard:active{transform:scale(.98)}
+.ocard.pop{animation:chippop .4s var(--spring)}
+.oi{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:light-dark(#fff,rgb(255 255 255/.06));color:var(--redt);box-shadow:0 6px 14px -8px rgb(60 60 20/.35);transition:background .2s,color .2s,transform .35s var(--spring)}
+.ocard:hover .oi,.ocard[aria-expanded=true] .oi{background:var(--red);color:#fff}
+.ocard:hover .oi{transform:rotate(-8deg) scale(1.08)}
+.ot{display:grid;min-width:0}
+.ot b{font-weight:600;line-height:1.3}
+.oq{font-size:14px;font-style:italic;color:var(--mut);margin-top:2px}
+.omv{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--ease)}
+.omv>span{overflow:hidden;font-size:14.5px;line-height:1.45}
+.omv em{display:block;margin-top:9px;padding-top:8px;border-top:1px dashed color-mix(in srgb,var(--ink) 18%,transparent);font:600 10.5px var(--mono);font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:var(--redt)}
+.ocard[aria-expanded=true]{border-color:color-mix(in srgb,var(--red) 55%,transparent);background:light-dark(#fff,rgb(255 255 255/.07))}
+.ocard[aria-expanded=true] .omv{grid-template-rows:1fr}
+.otap{align-self:center;display:grid;place-items:center;min-width:64px;height:28px;padding:0 10px;border-radius:999px;font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--redt);border:1px solid color-mix(in srgb,var(--red) 40%,transparent);transition:background .2s,color .2s,min-width .3s var(--ease)}
+.otap>*{grid-area:1/1}
+.otap svg{opacity:0;transform:scale(.4);transition:opacity .2s,transform .35s var(--spring)}
+.ocard:hover .otap{background:var(--redbg)}
+.ocard[aria-expanded=true] .otap{min-width:28px;padding:0;background:var(--red);border-color:var(--red);color:#fff}
+.ocard[aria-expanded=true] .otap span{opacity:0}
+.ocard[aria-expanded=true] .otap svg{opacity:1;transform:none}
+/* ===== practice: drag a barrier chip into the slot on the caller card ===== */
+#sort .quote{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:18px;row-gap:18px}
+.qslot{grid-column:1/-1;justify-self:center;margin-right:-20px;justify-content:center;display:inline-flex;align-items:center;gap:8px;min-width:min(260px,100%);min-height:46px;padding:6px 16px;border-radius:999px;border:2px dashed color-mix(in srgb,var(--red) 40%,transparent);background:color-mix(in srgb,var(--red) 4%,var(--card));font:600 13px var(--mono);letter-spacing:.02em;color:var(--redt);transition:transform .3s var(--spring),background .2s,border-color .2s,box-shadow .3s}
+.qsl{display:inline-flex;align-items:center;gap:7px;opacity:.85}
+.qsl svg{animation:hintbob 1.6s ease-in-out infinite}
+.is-dragging .qslot:not(.filled){animation:slotwait 1s ease-in-out infinite}
+.qslot.over{border-style:solid;border-color:var(--red);background:var(--redbg);transform:scale(1.06);box-shadow:0 0 0 6px color-mix(in srgb,var(--red) 14%,transparent);animation:none}
+.qslot.filled{border-style:solid;font:600 15px var(--txt);letter-spacing:0;animation:slotin .45s var(--spring)}
+.qslot.ok{background:var(--okfill);border-color:var(--okfill);color:#fff}
+.qslot.no{background:var(--redbg);border-color:var(--red);color:var(--redt)}
+.qfill,.qfix{display:inline-flex;align-items:center;gap:7px}
+.qfill s{opacity:.7}
+.qfix{padding-left:10px;margin-left:4px;border-left:1px solid color-mix(in srgb,var(--red) 30%,transparent);color:var(--ink)}
+.qfix svg{color:var(--ok)}
+@keyframes slotwait{50%{background:color-mix(in srgb,var(--red) 10%,var(--card));border-color:var(--red)}}
+@keyframes slotin{0%{transform:scale(.85)}60%{transform:scale(1.07)}100%{transform:none}}
+@keyframes hintbob{50%{transform:translateY(-3px)}}
+.draghint{display:flex;align-items:center;justify-content:center;gap:6px;margin:16px 0 0;font:500 12.5px var(--mono);color:var(--mut);transition:opacity .3s}
+.draghint svg{animation:hintbob 1.6s ease-in-out infinite}
+.draghint.gone{opacity:0}
+.cats.chipsd{margin-top:10px}
+.cats.chipsd button{position:relative;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 8px 18px -12px rgb(20 30 50/.45)}
+.cats.chipsd button svg{color:var(--redt);opacity:1}
+.cats.chipsd button.drag{cursor:grab;animation:qfloat 3s var(--d) ease-in-out infinite}
+.cats.chipsd button.drag:hover{animation-play-state:paused;border-color:var(--red)}
+.cats.chipsd button.dragging{cursor:grabbing;animation:none;z-index:30;border-color:var(--red);background:var(--card);box-shadow:0 22px 40px -14px rgb(20 30 50/.55);transition:none}
+.is-dragging .cats.chipsd button.drag:not(.dragging){opacity:.55;animation-play-state:paused}
+@keyframes qfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.cats.chipsd .good{background:var(--okfill);border-color:var(--okfill);color:#fff}.cats.chipsd .good svg{color:#fff}
+.cats.chipsd .bad{background:var(--redbg);border-color:var(--red);color:var(--redt)}
+@media(max-width:620px){.cats.chipsd{grid-template-columns:repeat(3,minmax(0,1fr))}}/* learn panel: move + big "why" on the left, flip-card quick check on the right */
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:28px;align-items:stretch}
+.pdesc{margin-top:12px;font-size:15.5px;color:var(--mut)}
+.whybig{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;margin-top:18px;padding:20px 22px;border-radius:18px;background:linear-gradient(135deg,var(--t-blue),color-mix(in srgb,var(--t-blue) 70%,var(--card)));overflow:hidden}
+.wbulb{position:relative;display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--red);color:#fff;box-shadow:0 10px 22px -10px var(--red),0 0 0 6px color-mix(in srgb,var(--red) 14%,transparent);animation:bulbglow 3.2s ease-in-out infinite}
+.wbulb::after{content:"";position:absolute;inset:-14px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--red) 22%,transparent),transparent 70%);z-index:-1}
+.whybig:hover .wbulb svg{animation:bulbwig .6s var(--spring)}
+@keyframes bulbglow{0%,100%{box-shadow:0 10px 22px -10px var(--red),0 0 0 6px color-mix(in srgb,var(--red) 14%,transparent)}50%{box-shadow:0 10px 26px -8px var(--red),0 0 0 11px color-mix(in srgb,var(--red) 8%,transparent)}}
+@keyframes bulbwig{30%{transform:rotate(-14deg) scale(1.1)}60%{transform:rotate(8deg)}}
+.whybig .wl{font:600 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--redt)}
+.whybig p{margin-top:6px;font:400 clamp(17px,1.7vw,19px)/1.45 var(--txt);color:var(--ink)}
+.wbulb{border:0;cursor:pointer;font:inherit;transition:transform .3s var(--spring),background .25s}
+.wbulb:hover{transform:scale(1.08)}
+.wbulb:active{transform:scale(.94)}
+.wbulb:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.wbulb[aria-pressed=true]{background:#f5b544;color:#3b2a06;animation:none;box-shadow:0 0 0 8px rgb(245 181 68/.22),0 0 34px 6px rgb(245 181 68/.45)}
+.wbulb[aria-pressed=true]::after{background:radial-gradient(circle,rgb(245 181 68/.35),transparent 70%)}
+.whybig p b{font-weight:700;padding:0 2px;margin:0 -2px;border-radius:4px;background:linear-gradient(rgb(245 181 68/.55),rgb(245 181 68/.55)) no-repeat 0 100%/0% 100%;transition:background-size .55s var(--ease)}
+.whybig.lit p b{background-size:100% 100%}
+.whybig .wl em{font-style:normal;color:var(--mut);letter-spacing:.06em;text-transform:none;margin-left:6px}
+@media(prefers-reduced-motion:reduce){.wbulb{animation:none}}
+@media(max-width:480px){.whybig{grid-template-columns:minmax(0,1fr);gap:12px}.wbulb{width:54px;height:54px}}.qcard{perspective:1200px;display:grid}
+.q3d{position:relative;display:grid;transform-style:preserve-3d;transition:transform .7s var(--spring)}
+.qcard.flip .q3d{transform:rotateY(180deg)}
+.qf{grid-area:1/1;display:flex;flex-direction:column;gap:12px;padding:18px;border-radius:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.qfront{background:var(--surf);border:1px solid var(--line)}
+.qtag{align-self:flex-start;font:600 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:var(--redbg);color:var(--redt)}
+.qfront .pq{font:600 17px var(--disp)}
+.qfront .opts{display:grid;gap:10px;grid-template-columns:none}
+.qfront .po{display:flex;gap:12px;align-items:flex-start;font-size:15px}
+.pab{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--card);border:1px solid var(--line);font:700 13px var(--mono);font-style:normal;transition:background .2s,color .2s}
+.po:hover:not(:disabled) .pab{background:var(--red);border-color:var(--red);color:#fff}
+.qback{transform:rotateY(180deg);background:radial-gradient(120% 120% at 100% 0%,#1f3a52,#11202e 70%);color:#fff;box-shadow:0 20px 40px -22px rgb(10 21 32/.7)}
+.qcard[data-res=no] .qback{background:radial-gradient(120% 120% at 100% 0%,#4a1b2a,#1d121a 70%)}
+.qres{display:flex;align-items:center;gap:12px}
+.qres .mk{width:48px;height:48px}
+.qh{font:700 19px var(--disp)}
+.qsay,.qavoid{display:grid;gap:4px;padding:10px 12px;border-radius:12px}
+.qsay{background:rgb(47 197 150/.14);border:1px solid rgb(47 197 150/.35)}
+.qavoid{background:rgb(255 92 127/.1);border:1px solid rgb(255 92 127/.25)}
+.qsay>span,.qavoid>span{font:600 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.qsay>span{color:#5be3b5}.qavoid>span{color:#ff8aa3}
+.qsay p{font-size:15px;line-height:1.45;font-style:italic}
+.qavoid p{font-size:13.5px;line-height:1.4;font-style:italic;color:#c9d2dc;text-decoration:line-through;text-decoration-color:rgb(255 92 127/.6)}
+.qback .btn{margin-top:auto;align-self:flex-start}
+@media(max-width:860px){.pgrid{grid-template-columns:minmax(0,1fr);gap:18px}}/* ===== check: timed final test ===== */
+.qhud{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;padding:12px 16px;margin:-6px -6px 18px;border-radius:16px;background:#0f1d2a;color:#dfe6ee}
+.qtimer{position:relative;width:52px;height:52px;display:grid;place-items:center}
+.qtimer svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.qtimer circle{fill:none;stroke-width:4.5}
+.qtimer .trk{stroke:rgb(255 255 255/.12)}
+.qtimer .val{stroke:#2fc596;stroke-linecap:round;stroke-dasharray:125.66;stroke-dashoffset:calc(-125.66 * (1 - var(--p)));transition:stroke .3s}
+.qtimer b{font:700 17px var(--mono);color:#fff}
+.qtimer.warn .val{stroke:#f5b544}
+.qtimer.crit .val{stroke:#ff5c7f}
+.qtimer.crit:not(.stop){animation:tpulse .5s ease-in-out infinite alternate}
+.qtimer.stop{opacity:.55}
+@keyframes tpulse{to{transform:scale(1.08)}}
+.qmid{display:grid;gap:6px}
+.qmid .mut{color:#9fb0c0}
+.qsteps{display:flex;gap:5px}
+.qsteps i{flex:1;height:7px;border-radius:9px;background:rgb(255 255 255/.12);transition:background .3s}
+.qsteps i.cur{background:#dfe6ee}
+.qsteps i.ok{background:#2fc596}.qsteps i.no{background:#ff5c7f}.qsteps i.to{background:#f5b544}
+.qscore{position:relative;display:flex;align-items:center;gap:14px}
+.qstreak{display:inline-flex;align-items:center;gap:4px;padding:5px 9px;border-radius:999px;background:rgb(255 255 255/.08);color:#7d8c9b;font:700 13px var(--mono);transition:all .3s}
+.qstreak.on{background:#e0234e;color:#fff;box-shadow:0 0 18px -2px rgb(224 35 78/.7)}
+.qpts{font:500 12px var(--mono);color:#9fb0c0}
+.qpts b{font:700 24px var(--disp);color:#fff}
+.qgain{position:absolute;right:0;top:100%;margin-top:6px;font:700 14px var(--mono);color:#2fc596;opacity:0;white-space:nowrap;pointer-events:none}
+.qgain.miss{color:#ff8aa3}
+.qgain.go{animation:combo 1.2s var(--ease)}
+.qq{font-size:clamp(19px,2.2vw,23px);line-height:1.3}
+.qres{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center}
+.qres h3{font-size:28px;margin:8px 0 4px}
+.qrank{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;font:700 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;background:var(--redbg);color:var(--redt);animation:chippop .5s var(--spring)}
+.qres.pass .qrank{background:var(--okfill);color:#fff}
+.qpb{display:inline-block;margin-left:8px;padding:5px 10px;border-radius:999px;background:#f5b544;color:#3b2a06;font:700 11px var(--mono);animation:chippop .5s var(--spring) .2s both}
+.qstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:22px}
+.qstats div{display:grid;gap:2px;padding:14px;border-radius:14px;background:var(--surf);text-align:center}
+.qstats b{font:700 26px var(--disp)}
+.qstats span{font:500 11.5px var(--mono);color:var(--mut)}
+.qlog{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.qlog li{display:flex;align-items:center;gap:6px;padding:6px 10px 6px 6px;border-radius:999px;font:500 12px var(--mono);background:var(--surf);animation:chippop .45s var(--spring) var(--d) both}
+.qlog i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;color:#fff;font-style:normal;font-size:12px}
+.qlog .ok i{background:var(--okfill)}.qlog .no i{background:var(--red)}.qlog .to i{background:#c98a17}
+.qlog em{font-style:normal;color:var(--mut)}
+@media(max-width:640px){.qhud{grid-template-columns:auto minmax(0,1fr);margin:-4px -4px 16px}.qscore{grid-column:1/-1;justify-content:space-between}.qgain{top:auto;bottom:100%;right:auto;left:50%}.qres{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.qstats{grid-template-columns:repeat(2,minmax(0,1fr))}}/* ===== apply: results panel (header style) + simplified layout ===== */
+#res.res{display:block}
+.rhero{position:relative;overflow:hidden;padding:clamp(20px,3vw,28px);border-radius:24px;color:#fff;background:radial-gradient(90% 130% at 88% 0%,#1f3a52 0%,#11202e 55%,#0a1520 100%)}
+.rhero::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,rgb(168 212 255/.06) 0 1px,transparent 1px 48px),repeating-linear-gradient(0deg,rgb(168 212 255/.06) 0 1px,transparent 1px 48px);mask:linear-gradient(90deg,transparent,#000 60%);-webkit-mask:linear-gradient(90deg,transparent,#000 60%)}
+.rhtop{position:relative;display:flex;align-items:center;gap:12px}
+.rhi{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--red);color:#fff}
+.rhtop h3{font-size:clamp(22px,2.6vw,28px);color:#fff}
+.rgrid{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
+.rt{--a:#a8d4ff;display:grid;grid-template-rows:auto 1fr auto auto;justify-items:center;text-align:center;gap:12px;padding:18px 16px 20px;border-radius:20px;background:rgb(10 21 32/.55);border:1px solid rgb(168 212 255/.14);border-top:3px solid var(--a);animation:rtin .6s var(--spring) both}
+.rt.t-call{--a:#4ea3f5}.rt.t-test{--a:#e0234e}.rt.t-drill{--a:#c3d28a}
+.rt:nth-child(2){animation-delay:.12s}.rt:nth-child(3){animation-delay:.24s}
+@keyframes rtin{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.rt.empty{opacity:.8}
+.rth{justify-self:stretch;display:flex;align-items:center;gap:8px}
+.rti{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:color-mix(in srgb,var(--a) 20%,transparent);color:var(--a)}
+.rk{font:600 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#c3cdd8}
+.rvis{display:grid;justify-items:center;align-content:center;gap:10px;min-height:128px;justify-self:stretch;container-type:inline-size}
+.t-test .rvis,.t-drill .rvis{--s:clamp(26px,calc((100cqi - 52px) / 7.4),38px)}
+.rvis .rbig{line-height:1;margin-top:4px}
+.rvis .rcap{margin-top:-4px}
+.rbar span svg{width:calc(var(--s,28px) * .6);height:calc(var(--s,28px) * .6)}
+.rr{position:relative;display:grid;place-items:center;width:124px;aspect-ratio:1}
+.rr svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.rr>svg circle{fill:none;stroke-width:8}
+.rr .t{stroke:rgb(255 255 255/.1)}
+.rr .v{stroke:var(--c);stroke-linecap:round;transition:stroke-dashoffset 1.3s var(--ease)}
+.rr b,.rbig b{font:700 40px/1 var(--disp);letter-spacing:-.03em;color:#fff}
+.rr small,.rbig small{font-size:15px;color:#9fb0c0;font-weight:500;margin-left:3px}
+.rbig.sm b{font-size:34px}
+.rbig.sm small{font:500 12px var(--mono)}
+.rseg{position:relative;display:flex;gap:5px;padding:6px;border-radius:14px;background:rgb(0 0 0/.25);box-shadow:inset 0 1px 3px rgb(0 0 0/.4)}
+.rseg i{position:relative;display:block;width:var(--s,28px);height:calc(var(--s,28px) * 1.15)}
+.rseg i svg{width:100%;height:100%;overflow:visible}
+.rseg .shp{fill:rgb(255 255 255/.05);stroke:rgb(255 255 255/.22);stroke-width:1.2;stroke-dasharray:2.5 2}
+.rseg .shk{fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.rseg i.on .shp{fill:url(#shg);stroke:rgb(255 255 255/.35);stroke-dasharray:none;stroke-width:1}
+.rseg i.on svg{filter:drop-shadow(0 4px 6px rgb(224 35 78/.55))}
+.rseg i.pass::after{content:"";position:absolute;right:-3.25px;top:2px;bottom:2px;width:1.5px;border-radius:2px;background:rgb(245 181 68/.5)}
+.rseg i.on::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;clip-path:path('M14 1.7 24 5.5v8.5c0 7-4.6 12.4-11 14.5C6.6 26.4 2 21 2 14V5.5z');background:linear-gradient(105deg,transparent 30%,rgb(255 255 255/.6) 50%,transparent 70%);background-size:300% 100%;background-position:120% 0;animation:segshine 1.1s ease-out calc(var(--d) + .9s) both}
+@keyframes segshine{to{background-position:-120% 0}}
+.pflag{display:inline-block;width:8px;height:2px;border-radius:2px;background:rgb(245 181 68/.6);margin-right:6px;vertical-align:middle}
+.rseg i.on{animation:segin .45s var(--spring) var(--d) both}
+@keyframes segin{from{transform:scaleY(.2);opacity:0}to{transform:none;opacity:1}}
+.rcap{font:500 11.5px var(--mono);color:#9fb0c0}
+.rbar{display:flex;gap:6px;padding:6px;border-radius:14px;background:rgb(0 0 0/.25);box-shadow:inset 0 1px 3px rgb(0 0 0/.4)}
+.rbar span{display:grid;place-items:center;width:calc(var(--s,28px) * 1.15);height:calc(var(--s,28px) * 1.15);border-radius:10px;background:rgb(255 255 255/.06);color:#5f7184;border:1px solid rgb(255 255 255/.08)}
+.rbar span.on{background:color-mix(in srgb,var(--a) 22%,transparent);border-color:color-mix(in srgb,var(--a) 55%,transparent);color:var(--a);animation:chippop .45s var(--spring) var(--d) both}
+.rb{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font:700 13px var(--disp);background:rgb(255 255 255/.1);color:#dfe6ee}
+.rt.won .rb{background:var(--okfill);color:#fff}
+.rt p{font:500 12.5px/18px var(--mono);color:#b9c6d3}
+.cup{padding:0 8px!important;line-height:18px}
+.rt p b{color:#fff}
+.cup{display:inline-block;padding:2px 8px;border-radius:999px;background:rgb(255 255 255/.1);color:#fff;font-weight:700}
+.cup.up{background:rgb(47 197 150/.2);color:#5be3b5}.cup.dn{background:rgb(255 92 127/.2);color:#ff8aa3}
+.rlink{color:#a8d4ff}
+.rout .rr{width:124px}
+.rout .rr b{display:grid;place-items:center;color:var(--c)}
+.rout .rr b svg.emb{position:static;inset:auto;transform:none;width:74px;height:74px;overflow:visible;filter:drop-shadow(0 6px 10px rgb(0 0 0/.35));animation:embin .7s var(--spring) .3s both}
+.emb .seal{transform-origin:44px 45px;animation:sealin .55s var(--spring) .85s both}
+.emb .spk path{transform-box:fill-box;transform-origin:center;animation:twinkle 2.4s ease-in-out infinite}
+@keyframes embin{from{opacity:0;transform:translateY(8px) scale(.85)}to{opacity:1;transform:none}}
+@keyframes sealin{0%{transform:scale(0) rotate(-40deg)}100%{transform:none}}
+@keyframes twinkle{0%,100%{opacity:.15;transform:scale(.6)}50%{opacity:1;transform:scale(1.1)}}
+@media(prefers-reduced-motion:reduce){.rout .rr b svg.emb,.emb .seal,.emb .spk path{animation:none}}
+.rout .rr .t{stroke:color-mix(in srgb,var(--c) 14%,transparent)}
+.rout .rr::before{content:"";position:absolute;inset:16px;border-radius:50%;background:color-mix(in srgb,var(--c) 12%,transparent)}
+.rotxt{font:700 22px/1.1 var(--disp);letter-spacing:-.01em;color:var(--c,#fff)}
+.rstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:100%;margin-top:2px}
+.rstats>span{display:grid;gap:2px;padding:8px 4px;border-radius:12px;background:rgb(255 255 255/.06);font:500 11px var(--mono);color:#9fb0c0}
+.rstats b{font:700 18px var(--disp);color:#fff}
+.rstats small{font-size:11px;color:#9fb0c0;margin-left:1px}
+.apgrid{align-items:stretch}
+.reflect h3{font-size:22px;margin-top:2px}
+#post{margin-top:10px}
+#post .rate{padding:16px 0 22px}
+#post .rate+.rate{margin-top:6px}
+.dchip{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;margin-top:16px;font:500 12px var(--mono);color:var(--mut)}
+.dchip b{color:var(--ink)}
+.dchip em{font-style:normal;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--surf);color:var(--ink)}
+.dchip.up em{background:var(--okbg);color:var(--ok)}.dchip.dn em{background:var(--redbg);color:var(--redt)}
+.urate{margin-top:20px;display:grid;justify-items:center;text-align:center;gap:10px}
+.urate h3{font-size:20px}
+.urate .stars{margin-top:0}
+@media(max-width:860px){.rgrid{grid-template-columns:minmax(0,1fr)}.rvis{min-height:0}}
+@media(prefers-reduced-motion:reduce){.rt,.rseg i.on,.rbar span.on{animation:none}}/* ===== practice: matching round ===== */
+.match{max-width:780px;margin:40px auto 0;position:relative;overflow:hidden}
+.mhd{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.mhd h3{font-size:22px;margin-top:2px}
+.mhd .mut{margin-top:4px;max-width:46ch}
+.mhud{position:relative;display:grid;justify-items:end;gap:2px;text-align:right}
+.mpts{font:500 12.5px var(--mono);color:var(--mut)}
+.mpts b{font:700 26px var(--disp);color:var(--ink);letter-spacing:-.02em}
+.macc{font:500 12px var(--mono);color:var(--mut)}
+.macc b{color:var(--ink)}
+.macc .ok{color:var(--ok)}.mwin .ok{color:#5be3b5}.macc .no{color:var(--redt)}.mwin .no{color:#ff8aa3}
+.mcombo{position:absolute;right:0;top:100%;margin-top:4px;white-space:nowrap;font:700 13px var(--mono);color:var(--redt);opacity:0;pointer-events:none}
+.mcombo.go{animation:combo 1.1s var(--ease)}
+.mcombo.miss{color:var(--mut)}
+@keyframes combo{0%{opacity:0;transform:translateY(8px) scale(.8)}20%{opacity:1;transform:translateY(0) scale(1.15)}35%{transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:translateY(-10px)}}
+.mtrk{display:flex;align-items:center;gap:12px;margin-top:18px;padding:10px 14px;border-radius:12px;background:var(--surf);font:500 12px var(--mono);color:var(--mut)}
+.mlog{flex:1;display:flex;flex-wrap:wrap;gap:6px}
+.mlog i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;color:#fff}
+.mlog i.ok{background:var(--okfill)}.mlog i.no{background:var(--red)}
+.mlog i.next{border:1.5px dashed color-mix(in srgb,var(--ink) 28%,transparent);animation:selpulse 1.4s ease-in-out infinite}
+.mlog i.new{animation:logpop .45s var(--spring)}
+@keyframes logpop{0%{transform:scale(0)}100%{transform:none}}
+.mtc{white-space:nowrap;color:var(--ink);font-weight:600}.mgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:10px 12px;margin-top:16px;align-items:stretch}
+.mcol{display:contents}
+.mb{grid-column:1}.mm{grid-column:2}
+.mi{position:relative;display:flex;align-items:center;gap:14px;width:100%;min-height:76px;text-align:left;padding:12px 14px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:inherit;font:inherit;font-size:14.5px;line-height:1.4;cursor:pointer;box-shadow:0 6px 16px -12px rgb(20 30 50/.35);transition:transform .25s var(--spring),box-shadow .25s,border-color .2s,background .2s}
+.mi:hover:not(:disabled){transform:translateY(-3px);box-shadow:var(--lift);border-color:color-mix(in srgb,var(--red) 50%,var(--line))}
+.mi:active:not(:disabled){transform:scale(.97)}
+.mb .oi{flex:none;width:52px;height:52px;border-radius:14px;transition:background .2s,color .2s,transform .35s var(--spring)}
+.mi:hover:not(:disabled) .oi{background:var(--red);color:#fff;transform:rotate(-8deg) scale(1.06)}
+.mi .mt{flex:1;min-width:0;display:grid;gap:2px}
+.mi .mt b{font-size:15.5px}
+.mi small{font-size:13px;font-style:italic;color:var(--mut)}
+.mno{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1.5px dashed color-mix(in srgb,var(--ink) 25%,transparent);color:#fff;transition:background .3s,border-color .3s,transform .4s var(--spring)}
+.mb .mno{order:3}
+.mi.sel{border-color:var(--red);background:var(--redbg);box-shadow:0 0 0 4px color-mix(in srgb,var(--red) 20%,transparent);transform:translateY(-3px)}
+.mi.sel .oi{background:var(--red);color:#fff}
+.mi.sel .mno{border-color:var(--red);border-style:solid;animation:selpulse 1s ease-in-out infinite}
+@keyframes selpulse{50%{transform:scale(1.18)}}
+.mi.done{cursor:default;border-color:color-mix(in srgb,var(--ok) 55%,var(--line));background:var(--okbg);box-shadow:none;animation:mdone .55s var(--spring)}
+.mi.done .mno{background:var(--okfill);border:0;transform:scale(1.08)}
+.mi.done .oi{background:var(--okfill);color:#fff}
+@keyframes mdone{0%{transform:scale(1)}35%{transform:scale(1.04)}100%{transform:scale(1)}}
+.mi.wrong{animation:shake .4s;border-color:var(--red)}
+.mdone:empty{display:none}
+.mwin{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:18px;padding:16px 18px;border-radius:16px;background:radial-gradient(120% 140% at 100% 0%,#1f3a52,#11202e 70%);color:#fff;animation:rise .5s var(--spring)}
+.mwbtn{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
+.mwbtn .btn:not(.pri){background:rgb(255 255 255/.08);border-color:rgb(255 255 255/.22);color:#fff}
+.mwbtn .btn:not(.pri):hover{background:rgb(255 255 255/.16)}
+.mwin>div{flex:1;min-width:180px;display:grid;gap:2px}
+.mwin>div>span{font:500 12.5px var(--mono);color:#b9c6d3}
+.mring{position:relative;flex:none;display:grid;place-items:center;width:64px;height:64px}
+.mring svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.mring circle{fill:none;stroke-width:6}
+.mring .trk{stroke:rgb(255 255 255/.14)}
+.mring .val{stroke:#2fc596;stroke-linecap:round;transition:stroke-dashoffset 1s var(--ease) .15s}
+.mring b{font:700 15px var(--disp)}
+.rhd{margin-bottom:14px}
+.rhd h3{font-size:22px;margin-top:2px}
+@media(max-width:720px){.mgrid{grid-template-columns:minmax(0,1fr)}.mb,.mm{grid-column:1;grid-row:auto!important}.mm:first-of-type{margin-top:12px}.mhud{justify-items:start}.mcombo{right:auto;left:0}}.why{display:flex;gap:12px;align-items:flex-start;margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--t-blue);color:var(--ink)}
 .why svg{flex:none;color:#2f6fb0;margin-top:1px}
 .oic{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:light-dark(#fff,rgb(255 255 255/.06));color:var(--redt);box-shadow:0 6px 14px -8px rgb(60 60 20/.35);transition:transform .35s var(--spring)}
 .obj li:hover .oic{transform:rotate(-8deg) scale(1.08)}
 .obj .mut.small{display:block;margin-top:2px}
+/* welcome: module path fills the left column under the objectives intro */
+.path{margin-top:28px;padding-top:22px;border-top:1px solid light-dark(rgb(60 62 30/.18),rgb(255 255 255/.1))}
+.tline{list-style:none;margin:2px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:column;grid-template-rows:repeat(3,auto);gap:9px 28px}
+.tline li{display:grid;grid-template-columns:4.6em minmax(0,1fr) 2em;align-items:center;gap:10px}
+.tline b{font:600 13px/1.2 var(--txt)}
+.tline i{display:block;height:6px;border-radius:3px;background:linear-gradient(90deg,light-dark(#5e6236,#cfd2a8) 0 0) left/calc(var(--m) * 20%) 100% no-repeat,light-dark(rgb(94 98 54/.16),rgb(207 210 168/.12))}
+.tline span{font:500 11.5px var(--mono);text-align:right;color:light-dark(#4a4c38,#b4b69e)}
+@media(max-width:560px){.tline{grid-template-columns:minmax(0,1fr);grid-auto-flow:row;grid-template-rows:none}}
+.pmeas{display:flex;gap:10px;align-items:flex-start;margin:16px 0 0;font-size:13.5px;line-height:1.5;color:light-dark(#3a3c2e,#c4c6b2)}
+.pmeas svg{flex:none;margin-top:1px;color:light-dark(#5e6236,#cfd2a8)}
+.sage .oic{color:light-dark(#5e6236,#cfd2a8);background:light-dark(rgb(255 255 255/.7),rgb(255 255 255/.06));transition:transform .35s var(--spring),background .2s,color .2s}
+.sage .obj li:hover .oic{background:var(--red);color:#fff}
 .head{grid-template-columns:minmax(0,1fr) auto;column-gap:32px}
 .head>*:not(.hart){grid-column:1}
 .hart{grid-column:2;grid-row:1/span 3;align-self:center;width:clamp(150px,18vw,200px);height:auto;overflow:visible;cursor:pointer;filter:drop-shadow(0 8px 16px rgb(4 12 22/.45));transition:filter .3s;animation:hfloat 7s ease-in-out infinite}
@@ -711,6 +1026,22 @@ h3{font-weight:600;letter-spacing:-.015em}
 @keyframes hping{0%,25%{opacity:0;transform:scale(.6)}38%{opacity:1;transform:scale(1)}60%{opacity:0;transform:scale(1.6)}100%{opacity:0}}
 .hart .ac{color:#ff5c7f}
 .rate legend{display:flex;align-items:center;gap:10px}
+/* warm-up spacing: legends sit on a fieldset's top edge, so space them with margin */
+#pre{margin-top:14px}
+#pre .rate{padding:0 0 12px}
+#pre .rate+.rate{margin-top:18px}
+/* barrier picker: stacked, olive-toned to match the lime card */
+.card.tl{--olv:light-dark(#5b6a22,#c3d28a);--olvl:light-dark(#dbe5b3,#3a4228)}
+#chips.stackc{flex-direction:column;align-items:flex-start;flex-wrap:nowrap}
+#chips button{background:light-dark(#fbfdf2,#22271b);border-color:var(--olvl);color:light-dark(#3a4216,#e4ebc9)}
+#chips button svg{color:var(--olv)}
+#chips button:hover{border-color:var(--olv);box-shadow:0 6px 16px -8px rgb(70 85 20/.45)}
+#chips button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 8px 18px -10px rgb(224 35 78/.7)}
+#chips button[aria-pressed=true] svg{color:inherit}
+#chipnote{background:light-dark(#fbfdf2,#22271b);border:1px solid var(--olvl)}
+#chipnote.cnt{display:flex;align-items:center;gap:16px}
+#chipnote .ncount{flex:none;display:grid;justify-items:center;min-width:64px;padding-right:16px;border-right:1px solid var(--olvl);color:var(--olv);font:700 46px/1 var(--disp);letter-spacing:-.04em}
+#chipnote .ncount small{margin-top:4px;font:600 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase}
 .lic{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--redbg);color:var(--redt)}
 @keyframes hfloat{50%{transform:translateY(-6px)}}
 @media(max-width:720px){.hart{display:none}.head{grid-template-columns:minmax(0,1fr)}}
@@ -774,8 +1105,20 @@ h3{font-weight:600;letter-spacing:-.015em}
       <div class="rise" style="--i:3">
         <span class="dot">Your objectives</span>
         <h2>What you'll be able to do on your next shift</h2>
-        <p class="lead" style="margin-top:10px">Five moments decide whether a patient starts treatment. Here's how you'll handle each one.</p>
+        <p class="lead" style="margin-top:10px"><strong>Five moments</strong> decide whether a patient starts treatment. Here's how you'll handle each one.</p>
         <p class="mut small" style="margin-top:14px">Audience: Patient Care Specialists on phone and chat. No prerequisites.</p>
+        <div class="path">
+          <span class="dot">Your 15-minute path</span>
+          <ol class="tline" aria-label="Estimated time per section">
+            <li style="--m:1"><b>Warm-up</b><i></i><span>1m</span></li>
+            <li style="--m:3"><b>Learn</b><i></i><span>3m</span></li>
+            <li style="--m:3"><b>Practice</b><i></i><span>3m</span></li>
+            <li style="--m:4"><b>Simulate</b><i></i><span>4m</span></li>
+            <li style="--m:3"><b>Check</b><i></i><span>3m</span></li>
+            <li style="--m:1"><b>Apply</b><i></i><span>1m</span></li>
+          </ol>
+          <p class="pmeas"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Measured by the simulated call (strong-move score, no compliance flags) and a timed scenario check (5 of 7 to pass).</span></p>
+        </div>
       </div>
       <ul class="obj rise" style="--i:4" id="objs"></ul>
     </div>
@@ -787,7 +1130,7 @@ h3{font-weight:600;letter-spacing:-.015em}
         <tr><td>Design</td><td>Action-mapped objectives; one realistic call carries privacy, prior authorization, affordability, scope of practice, and follow-up. Branching with consequences rather than right/wrong slides.</td></tr>
         <tr><td>Develop</td><td>Single responsive web module; motion supports focus (meters, typing, reveals) and switches off for reduced-motion users.</td></tr>
         <tr><td>Implement</td><td>15-minute self-paced block in onboarding or a team huddle; replayable as refresher practice.</td></tr>
-        <tr><td>Evaluate</td><td>Kirkpatrick L1 usefulness rating, L2 scenario check at 80% mastery, L3 QA listens for the four C.A.R.E. moments on two live calls in 30 days, L4 first-fill rate, abandonment, and CSAT for trained vs untrained cohorts.</td></tr>
+        <tr><td>Evaluate</td><td>Kirkpatrick L1 usefulness rating, L2 timed scenario check, 5 of 7 to pass, L3 QA listens for the four C.A.R.E. moments on two live calls in 30 days, L4 first-fill rate, abandonment, and CSAT for trained vs untrained cohorts.</td></tr>
       </tbody></table></div>
     </aside>
   </div></div>
@@ -797,11 +1140,11 @@ h3{font-weight:600;letter-spacing:-.015em}
 <section class="view" id="v-warmup" aria-labelledby="h-warmup">
   <div class="head"><span class="kick rise"><i>1</i>Warm-up</span><h2 id="h-warmup" tabindex="-1" class="rise" style="--i:1">You already know a lot. Start there.</h2><p class="lead rise" style="--i:2">A 30-second check-in. No wrong answers.</p></div>
   <div class="grid2">
-    <div class="card rise" style="--i:3"><h3>How confident are you today?</h3><p class="mut small" style="margin-top:4px">1 = not yet, 5 = I could coach someone</p><div id="pre"></div></div>
+    <div class="card rise" style="--i:3"><h3>How confident are you today?</h3><div id="pre"></div></div>
     <div class="card tl rise" style="--i:4">
       <h3>Think of a patient who gave up on a new prescription. What got in the way?</h3>
       <p class="mut small" style="margin-top:4px">Pick any that you've seen.</p>
-      <div class="tog" id="chips"></div>
+      <div class="tog stackc" id="chips"></div>
       <div class="note" id="chipnote" aria-live="polite"></div>
     </div>
   </div>
@@ -818,12 +1161,13 @@ h3{font-weight:600;letter-spacing:-.015em}
       <h3>Watch it work: a 30-second model call</h3>
       <p class="mut small" style="margin-top:4px">A specialist handles a delayed prescription. Each line is one move.</p>
       <div class="demo" id="demo"></div>
-      <div class="row" style="margin-top:14px"><button class="btn" id="demobtn"><svg class="ph" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></div>
+      <div class="row" style="margin-top:14px"><button class="btn pri" id="demobtn"><svg class="ph" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Play the model call</button></div>
     </div>
     <div class="card ts rise" style="--i:6">
       <h3>Who owns the next step?</h3>
-      <p class="mut small" style="margin-top:4px">Every barrier has an owner. Your job is to move it, not hand it back to the patient.</p>
-      <div class="tbl" style="margin-top:8px"><table class="stack" id="owners"><thead><tr><th>Barrier</th><th>You'll hear</th><th>Your move</th></tr></thead><tbody></tbody></table></div>
+      <p class="mut small" style="margin-top:4px">Every barrier has an owner. Your job is to move it, not hand it back to the patient. Think of your move, then tap to check it.</p>
+      <div class="ownbar"><span class="opips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span id="owncount" aria-live="polite">0 of 5 moves revealed</span></div>
+      <div class="own" id="owners"></div>
     </div>
   </div>
   <aside class="lens"><h4>Designer lens</h4><div class="chips"><span class="chip">Gagné 4: present content</span><span class="chip">Merrill: demonstration</span><span class="chip">Cognitive load: 4 chunks</span><span class="chip">Worked example</span></div><p>Content is cut to what changes behaviour on a call: four chunks, each with exact language to say and avoid. The model call demonstrates the whole sequence before learners try it, and the ownership table turns policy into a decision rule.</p></aside>
@@ -831,8 +1175,9 @@ h3{font-weight:600;letter-spacing:-.015em}
 
 <!-- PRACTICE -->
 <section class="view" id="v-practice" aria-labelledby="h-practice">
-  <div class="head"><span class="kick rise"><i>3</i>Practice</span><h2 id="h-practice" tabindex="-1" class="rise" style="--i:1">Spot the barrier fast</h2><p class="lead rise" style="--i:2">Callers rarely name the problem. Hear them out, then pick the barrier.</p></div>
+  <div class="head"><span class="kick rise"><i>3</i>Practice</span><h2 id="h-practice" tabindex="-1" class="rise" style="--i:1">Spot the barrier fast</h2><p class="lead rise" style="--i:2">Callers rarely name the problem. Hear them out, pick the barrier, then match each barrier to your move.</p></div>
   <div class="sort rise" style="--i:3" id="sort"></div>
+  <div class="card match rise" style="--i:4" id="match"></div>
   <aside class="lens"><h4>Designer lens</h4><div class="chips"><span class="chip">Gagné 6: practice with feedback</span><span class="chip">Merrill: application</span><span class="chip">Retrieval practice</span></div><p>A fast, low-stakes drill builds the pattern recognition the simulation relies on. Feedback is immediate and explains the reason, so a wrong pick still teaches.</p></aside>
 </section>
 
@@ -842,6 +1187,7 @@ h3{font-weight:600;letter-spacing:-.015em}
   <div class="console rise" style="--i:3">
     <div class="call" id="call">
       <div class="callbar"><div class="av">RD</div><div class="who"><b>Rosa Delgado</b><span id="callst">Incoming call · Patient line</span></div><span class="tchip" id="tchip">Trust 40</span><div class="tm"><i></i><span id="timer">00:00</span></div></div>
+      <div class="cprog" id="cprog" aria-live="polite"><span class="cpl" id="cpl">6 decisions</span><span class="cpseg" id="cpseg" aria-hidden="true"></span><span class="cpk" id="cpk"></span></div>
       <div class="log" id="log" aria-live="polite"></div>
       <div class="act" id="act"></div>
     </div>
@@ -859,48 +1205,32 @@ h3{font-weight:600;letter-spacing:-.015em}
 
 <!-- CHECK -->
 <section class="view" id="v-check" aria-labelledby="h-check">
-  <div class="head"><span class="kick rise"><i>5</i>Check</span><h2 id="h-check" tabindex="-1" class="rise" style="--i:1">Seven calls, seven decisions</h2><p class="lead rise" style="--i:2">New callers, same skills. Get 6 of 7 for mastery. Retry anytime.</p></div>
-  <div class="q card rise" style="--i:3" id="quiz"></div>
-  <aside class="lens"><h4>Designer lens</h4><div class="chips"><span class="chip">Gagné 8: assess performance</span><span class="chip">Kirkpatrick L2</span><span class="chip">Bloom: apply</span><span class="chip">Mastery 80%</span></div><p>Every item is a new situation, so learners transfer the skill rather than recall the simulation. Distractors are the most common real mistakes. Rationale is shown for every answer, so the check keeps teaching.</p></aside>
+  <div class="head"><span class="kick rise"><i>5</i>Check</span><h2 id="h-check" tabindex="-1" class="rise" style="--i:1">Seven calls, seven decisions</h2><p class="lead rise" style="--i:2">Seven new calls, <b>60 seconds each</b>. Earn <b>100 pts</b> per correct call, up to <b>+50</b> for speed and <b>+25</b> per streak. Get <b>5 of 7</b> to move on. The clock starts now.</p></div>
+  <div class="q card rise" style="--i:4" id="quiz"></div>
+  <aside class="lens"><h4>Designer lens</h4><div class="chips"><span class="chip">Gagné 8: assess performance</span><span class="chip">Kirkpatrick L2</span><span class="chip">Bloom: apply</span><span class="chip">Mastery 5 of 7</span></div><p>Every item is a new situation, so learners transfer the skill rather than recall the simulation. Distractors are the most common real mistakes. Rationale is shown for every answer, so the check keeps teaching.</p></aside>
 </section>
 
 <!-- APPLY -->
 <section class="view" id="v-apply" aria-labelledby="h-apply">
-  <div class="head"><span class="kick rise"><i>6</i>Apply tomorrow</span><h2 id="h-apply" tabindex="-1" class="rise" style="--i:1">Take it to your next call</h2><p class="lead rise" style="--i:2">Your results, a pocket job aid, and one thing to try next shift.</p></div>
+  <div class="head"><span class="kick rise"><i>6</i>Apply tomorrow</span><h2 id="h-apply" tabindex="-1" class="rise" style="--i:1">Take it to your next call</h2><p class="lead rise" style="--i:2">Your results, a quick confidence check, and a pocket job aid for your next shift.</p></div>
   <div class="res rise" style="--i:3" id="res"></div>
-  <div class="grid2 sec">
-    <div class="rise" style="--i:4">
-      <div class="card">
-        <h3>My commitment for my next shift</h3>
-        <p class="mut small" style="margin-top:4px">Pick a starter or write your own. Share it with your team lead at your next 1:1.</p>
-        <div class="starters" id="starters"></div>
-        <label for="commit" class="sr">My commitment</label>
-        <textarea id="commit" placeholder="On my next shift I will..."></textarea>
-        <p class="mut small" id="savedmsg" style="margin-top:6px" aria-live="polite"></p>
-      </div>
-      <div class="card tl" style="margin-top:20px">
-        <h3>Before your first call tomorrow</h3>
-        <ul class="chk" id="chk"></ul>
-      </div>
-      <div class="card" style="margin-top:20px">
-        <h3>How useful will this be on the job?</h3>
-        <div class="stars" id="stars" role="radiogroup" aria-label="Usefulness rating, 1 to 5"></div>
-        <p class="mut small" id="starmsg" style="margin-top:8px" aria-live="polite"></p>
-      </div>
+  <div class="grid2 sec apgrid">
+    <div class="card tb reflect rise" style="--i:4" id="reflect">
+      <span class="dot">Reflect</span>
+      <h3>Rate your confidence again</h3>
+      <p class="mut small" style="margin-top:4px">Same three skills as the warm-up. Your change shows in the results above.</p>
+      <div id="post"></div>
     </div>
-    <div class="rise" style="--i:5">
-      <div class="aid" id="aid">
-        <h3><svg width="28" height="28" aria-hidden="true"><use href="#appicon"/></svg>C.A.R.E. pocket card</h3>
-        <ol id="aidlist"></ol>
-        <button class="btn" id="copy">Copy job aid</button>
-      </div>
-      <div class="card tb" style="margin-top:20px">
-        <h3>How your confidence moved</h3>
-        <p class="mut small" style="margin-top:4px">Rate yourself again now. Grey is before, red is after.</p>
-        <div id="post"></div>
-        <div id="deltas"></div>
-      </div>
+    <div class="aid rise" style="--i:5" id="aid">
+      <h3><svg width="28" height="28" aria-hidden="true"><use href="#appicon"/></svg>C.A.R.E. pocket card</h3>
+      <ol id="aidlist"></ol>
+      <button class="btn" id="copy">Copy job aid</button>
     </div>
+  </div>
+  <div class="card urate rise" style="--i:6">
+    <h3>How useful will this be on the job?</h3>
+    <div class="stars" id="stars" role="radiogroup" aria-label="Usefulness rating, 1 to 5"></div>
+    <p class="mut small" id="starmsg" aria-live="polite"></p>
   </div>
   <div class="fin" id="done" hidden>
     <div class="medal"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#e0234e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div>
@@ -908,7 +1238,7 @@ h3{font-weight:600;letter-spacing:-.015em}
     <p id="donemsg">You've practiced the full C.A.R.E. flow. Your next call is the real test.</p>
     <div class="row" style="justify-content:center;margin-top:18px"><button class="btn" id="reset" style="background:rgb(255 255 255/.15);border-color:rgb(255 255 255/.4);color:#fff">Start over</button></div>
   </div>
-  <aside class="lens"><h4>Designer lens</h4><div class="chips"><span class="chip">Gagné 9: retention and transfer</span><span class="chip">Implementation intention</span><span class="chip">Kirkpatrick L1 and L3</span><span class="chip">Performance support</span></div><p>Transfer is designed in, not hoped for: a written if-then commitment, a job aid that lives on the desk, a pre-shift checklist, and a manager touchpoint. The usefulness rating is the L1 measure; the commitment sets up the L3 QA observation.</p></aside>
+  <aside class="lens"><h4>Designer lens</h4><div class="chips"><span class="chip">Gagné 9: retention and transfer</span><span class="chip">Implementation intention</span><span class="chip">Kirkpatrick L1 and L3</span><span class="chip">Performance support</span></div><p>Transfer is designed in, not hoped for: a written if-then commitment, a job aid that lives on the desk, and a manager touchpoint. Results lead the page so the learner sees evidence of progress first. The usefulness rating is the L1 measure; the commitment sets up the L3 QA observation.</p></aside>
 </section>
 </main>
 
@@ -1159,14 +1489,14 @@ $('#lensbtn').onclick = () => { setLens(!S.lens); toast(S.lens ? 'Designer lens 
     ['Hand clinical questions to a pharmacist', 'Dosing, side effects, storage: offer a <strong>warm transfer</strong>, never advice.'],
     ['Close the loop', 'Summarize, give a real timeline, set a <strong>dated follow-up task</strong>.']
   ];
-  $('#objs').innerHTML = OBJ.map((o, i) => `<li><span class="oic">${SVG(OBJI[i], 22)}</span><div><b>${o[0]}</b><span class="mut small">${o[1]}</span></div></li>`).join('') + '<li style="grid-column:1/-1;background:none;border:0;padding:4px 0"><span class="mut small">Measured by the simulated call (strong-move score, no compliance flags) and a scenario check at 80% mastery.</span></li>';
+  $('#objs').innerHTML = OBJ.map((o, i) => `<li><span class="oic">${SVG(OBJI[i], 22)}</span><div><b>${o[0]}</b><span class="mut small">${o[1]}</span></div></li>`).join('');
 }
 
 /* ---------- warmup ---------- */
 const SKILLS = ['Handling privacy when a family member is on the line', 'Explaining a prior authorization in plain language', 'Knowing when a question belongs to a pharmacist'];
 function scale(pre) {
   const obj = S[pre];
-  return SKILLS.map((s, k) => { const v = obj[k] || 0; return `<fieldset class="rate"><legend><span class="lic">${SVG(CATI[[0, 1, 3][k]], 16)}</span>${s}</legend><div class="scale sl${v ? ' has' : ''}" style="--p:${v ? (v - 1) / 4 : 0}"><span class="trk" aria-hidden="true"><i></i></span><b class="thumb" aria-hidden="true">${v || ''}</b>${[1,2,3,4,5].map(n => `<input type="radio" id="${pre}${k}-${n}" name="${pre}${k}" value="${n}" ${v == n ? 'checked' : ''}><label for="${pre}${k}-${n}"${v && n < v ? ' class="in"' : ''}><span>${n}</span></label>`).join('')}</div><div class="ends"><span>Not yet</span><span>Could coach it</span></div>${pre === 'pre' ? `<p class="slnote" aria-live="polite">${v ? LVL[k][v - 1] : ''}</p>` : ''}</fieldset>`; }).join('');
+  return SKILLS.map((s, k) => { const v = obj[k] || 0; return `<fieldset class="rate"><legend><span class="lic">${SVG(CATI[[0, 1, 3][k]], 16)}</span>${s}</legend><div class="scale sl${v ? ' has' : ''}" style="--p:${v ? (v - 1) / 4 : 0}"><span class="trk" aria-hidden="true"><i></i></span><b class="thumb" aria-hidden="true">${v || ''}</b>${[1,2,3,4,5].map(n => `<input type="radio" id="${pre}${k}-${n}" name="${pre}${k}" value="${n}" ${v == n ? 'checked' : ''}><label for="${pre}${k}-${n}"${v && n < v ? ' class="in"' : ''}><span>${n}</span></label>`).join('')}</div>${pre === 'pre' ? `<p class="slnote" aria-live="polite">${v ? LVL[k][v - 1] : ''}</p>` : ''}</fieldset>`; }).join('');
 }
 const LVL = [
   ['Totally normal. Most new specialists start here, and the verification steps in Learn give you a script to lean on.', 'You know it matters but the wording isn\'t automatic yet. The model call shows the exact phrases.', 'You can do it on a calm call. The simulation adds a chatty family member to test it.', 'Confident. Watch for the moment the caller says "I\'m her daughter" mid-call: that\'s the trap.', 'Coach level. Pay attention to the Designer lens notes; they\'re useful when you train others.'],
@@ -1209,21 +1539,24 @@ function chipNote() {
   const short = i => CHIPS[i].charAt(0).toLowerCase() + CHIPS[i].slice(1);
   let t = '';
   if (n === 1) t = ONE[S.chips[0]];
-  else if (n === 2) t = `Two barriers, and they often stack: "${short(S.chips[0])}" usually turns up with "${short(S.chips[1])}". Rosa's call in the simulation layers problems the same way.`;
-  else if (n >= 3) t = `${n} barriers. That's a normal week on the phones. You'll notice most of them map to the Resolve step, and ${S.chips.includes(4) ? 'the missed callback' : 'a missing follow-up'} is what turns a fixable problem into an abandoned prescription.`;
-  else if (n === 5) t = 'Five out of six. You\'ve clearly heard a lot of these calls. Use the simulation to see which move would have saved each one.';
+  else if (n === 2) t = `They often stack: "${short(S.chips[0])}" usually turns up with "${short(S.chips[1])}". Rosa's call in the simulation layers problems the same way.`;
   else if (n === 6) t = 'All six. You know the territory. This module focuses on doing the four C.A.R.E. moves in order so none of them slips through on a busy shift.';
-  el.textContent = t; el.classList.remove('swap'); void el.offsetWidth; if (t) el.classList.add('swap');
+  else if (n === 5) t = 'Five out of six. You\'ve clearly heard a lot of these calls. Use the simulation to see which move would have saved each one.';
+  else if (n >= 3) t = `That's a normal week on the phones. You'll notice most of them map to the Resolve step, and ${S.chips.includes(4) ? 'the missed callback' : 'a missing follow-up'} is what turns a fixable problem into an abandoned prescription.`;
+  el.textContent = t;
+  el.classList.toggle('cnt', n > 1);
+  if (n > 1) { el.textContent = ''; const c = document.createElement('b'); c.className = 'ncount'; c.innerHTML = `${n}<small>barriers</small>`; const s = document.createElement('span'); s.textContent = t; el.append(c, s); }
+  el.classList.remove('swap'); void el.offsetWidth; if (t) el.classList.add('swap');
 }
 $('#chips').onclick = e => { const b = e.target.closest('button'); if (!b) return; const i = +b.dataset.c; S.chips = S.chips.includes(i) ? S.chips.filter(x => x !== i) : [...S.chips, i]; b.setAttribute('aria-pressed', S.chips.includes(i)); b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); chipNote(); save(); };
 chipNote();
 
 /* ---------- learn ---------- */
 const CARE = [
-  {L:'C', w:'Confirm', d:'Verify who you\'re speaking with and who else is listening, before you open the record.', why:'Sharing health information with the wrong person is a privacy breach, even when the caller is friendly and the intent is good.', y:'"I\'m happy to look into that. First, to protect your privacy, can you confirm your full name and date of birth?"', n:'"Sure, what\'s the medication name? I\'ll search for it." (searching before verifying)'},
-  {L:'A', w:'Acknowledge', d:'Name the frustration and its impact, then take ownership of the call.', why:'Patients who feel brushed off stop calling. One sentence of empathy buys the patience you need to solve the real problem.', y:'"A week without an update is frustrating, especially when you\'re waiting to start something new. I\'ll stay with this until we have a plan."', n:'"That\'s handled by a different department." or jumping straight to account numbers.'},
-  {L:'R', w:'Resolve', d:'Find the barrier underneath the question, explain it in plain words, and take the next action yourself.', why:'The question asked ("where is it?") is rarely the real barrier. Cost, approvals, and worry are what cause patients to walk away.', y:'"Your insurer needs a few notes from Dr. Patel before approving it. I\'ll call their office today, and I can also check if a savings program lowers your cost."', n:'"The PA is pending, the payer wants an LMN from your HCP. You\'ll need to call them."'},
-  {L:'E', w:'Ensure', d:'Summarize, give a realistic timeline, schedule a follow-up, and check understanding.', why:'Silence after the call is where scripts die. A dated follow-up turns a promise into a plan both of you can track.', y:'"So: I\'m calling Dr. Patel\'s office today, and I\'ll call you Thursday by noon at this number. What questions do you have?"', n:'"We\'ll be in touch." or "It\'ll definitely ship tomorrow." (a promise you can\'t control)'}
+  {L:'C', w:'Confirm', d:'Verify who you\'re speaking with and who else is listening, before you open the record.', why:'Sharing health information with the wrong person is <b>a privacy breach</b>, even when the caller is friendly and the intent is good.', y:'"I\'m happy to look into that. First, to protect your privacy, can you confirm your full name and date of birth?"', n:'"Sure, what\'s the medication name? I\'ll search for it." (searching before verifying)'},
+  {L:'A', w:'Acknowledge', d:'Name the frustration and its impact, then take ownership of the call.', why:'Patients who feel <b>brushed off stop calling</b>. One sentence of empathy buys the patience you need to solve the real problem.', y:'"A week without an update is frustrating, especially when you\'re waiting to start something new. I\'ll stay with this until we have a plan."', n:'"That\'s handled by a different department." or jumping straight to account numbers.'},
+  {L:'R', w:'Resolve', d:'Find the barrier underneath the question, explain it in plain words, and take the next action yourself.', why:'The question asked ("where is it?") is <b>rarely the real barrier</b>. Cost, approvals, and worry are what cause patients to walk away.', y:'"Your insurer needs a few notes from Dr. Patel before approving it. I\'ll call their office today, and I can also check if a savings program lowers your cost."', n:'"The PA is pending, the payer wants an LMN from your HCP. You\'ll need to call them."'},
+  {L:'E', w:'Ensure', d:'Summarize, give a realistic timeline, schedule a follow-up, and check understanding.', why:'Silence after the call is where scripts die. <b>A dated follow-up</b> turns a promise into a plan both of you can track.', y:'"So: I\'m calling Dr. Patel\'s office today, and I\'ll call you Thursday by noon at this number. What questions do you have?"', n:'"We\'ll be in touch." or "It\'ll definitely ship tomorrow." (a promise you can\'t control)'}
 ];
 let careSel = 0, careSeen = new Set([0]), careAns = {};
 const CTAG = ['Who\'s on the line?', 'Name the feeling', 'Find the real barrier', 'Lock in the next step'];
@@ -1247,23 +1580,35 @@ function carePanel(dir) {
   const P = $('#carepanel');
   P.setAttribute('aria-labelledby', 'ct' + k);
   const opts = [{g: 1, t: c.y}, {g: 0, t: c.n}]; if (k % 2) opts.reverse();
-  const ICY = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>', ICN = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
-  P.innerHTML = `<div class="in ${dir > 0 ? 'fromR' : dir < 0 ? 'fromL' : ''}"><div class="phd"><span class="pL">${c.L}</span><div><h3>${c.w}</h3><span class="mut small">Move ${k + 1} of 4 · ${CTAG[k]}</span></div></div><p style="margin-top:12px;font-size:17px">${c.d}</p><p class="why">${BULB}<span><b>Why it matters:</b> ${c.why}</span></p>
-    <div class="pick${a !== undefined ? ' shown' : ''}"><p class="pq"><b>Quick check:</b> which line would you say?</p><div class="opts">${opts.map(o => `<button class="po ${a !== undefined ? (o.g ? 'good' : 'bad') : ''}" data-g="${o.g}" ${a !== undefined ? 'disabled' : ''}><span class="pb">${o.g ? ICY + 'Say this' : ICN + 'Avoid this'}</span><span class="q">${o.t}</span></button>`).join('')}</div><p class="pf" aria-live="polite">${a === undefined ? '' : MARK(a ? 'ok' : 'no', 1) + (a ? 'Right. That\'s the C.A.R.E. way.' : 'That one\'s the trap. Compare the two lines.')}</p></div></div>`;
-  if (a === undefined) speakAll(P, 170);
+  const next = k < 3 ? `<button class="btn pri qnext" data-next="${k + 1}">Next move: ${CARE[k + 1].w}</button>` : `<button class="btn pri" data-go="3">Go to Practice</button>`;
+  P.innerHTML = `<div class="in pgrid ${dir > 0 ? 'fromR' : dir < 0 ? 'fromL' : ''}">
+    <div class="pmain"><div class="phd"><span class="pL">${c.L}</span><div><h3>${c.w}</h3><span class="mut small">Move ${k + 1} of 4 · ${CTAG[k]}</span></div></div><p class="pdesc">${c.d}</p>
+      <div class="whybig"><button class="wbulb" type="button" aria-pressed="false" aria-label="Highlight the key idea" title="Highlight the key idea">${SVG('<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/>', 34)}</button><div><span class="wl">Why it matters<em>· tap the bulb</em></span><p>${c.why}</p></div></div></div>
+    <div class="qcard${a !== undefined ? ' flip' : ''}" data-res="${a === undefined ? '' : a ? 'ok' : 'no'}"><div class="q3d">
+      <div class="qf qfront" ${a !== undefined ? 'aria-hidden="true"' : ''}><span class="qtag">Quick check</span><p class="pq">Which line would you say?</p><div class="opts">${opts.map((o, n) => `<button class="po" data-g="${o.g}" ${a !== undefined ? 'disabled tabindex="-1"' : ''}><span class="pab">${'AB'[n]}</span><span class="q">${o.t}</span></button>`).join('')}</div></div>
+      <div class="qf qback" ${a === undefined ? 'aria-hidden="true"' : ''}><div class="qres"><span class="qmk"></span><b class="qh"></b></div><div class="qsay"><span>${'Say this'}</span><p>${c.y}</p></div><div class="qavoid"><span>Avoid</span><p>${c.n}</p></div>${next}</div>
+    </div></div></div>`;
+  if (a !== undefined) fillBack(a, false); else speakAll($('.qfront', P), 170);
   careStatus();
 }
+function fillBack(ok, anim) {
+  const P = $('#carepanel'), card = $('.qcard', P);
+  card.dataset.res = ok ? 'ok' : 'no';
+  $('.qmk', P).innerHTML = MARK(ok ? 'ok' : 'no');
+  $('.qh', P).textContent = ok ? 'Right. That\'s the C.A.R.E. way.' : 'That one\'s the trap.';
+  if (anim) { card.classList.add('flip'); $('.qfront', P).setAttribute('aria-hidden', 'true'); $('.qback', P).removeAttribute('aria-hidden'); }
+}
 $('#carepanel').addEventListener('click', e => {
+  const wb = e.target.closest('.wbulb'); if (wb) { const on = wb.getAttribute('aria-pressed') !== 'true'; wb.setAttribute('aria-pressed', on); wb.closest('.whybig').classList.toggle('lit', on); return; }
+  const nx = e.target.closest('[data-next]'); if (nx) { pickCare(+nx.dataset.next); return; }
   const b = e.target.closest('.po'); if (!b || b.disabled) return;
   const ok = b.dataset.g === '1', k = careSel; careAns[k] = ok;
-  const wrap = b.closest('.pick'); wrap.classList.add('shown');
-  $$('.po', wrap).forEach(x => { x.disabled = true; x.classList.add(x.dataset.g === '1' ? 'good' : 'bad'); x.querySelectorAll('.q').forEach(q => { const full = q.querySelector('.sr'); if (full) q.textContent = full.textContent; }); });
+  $$('#carepanel .po').forEach(x => { x.disabled = true; x.classList.add(x.dataset.g === '1' ? 'good' : 'bad'); });
   b.classList.add('chosen');
-  $('.pf', wrap).innerHTML = MARK(ok ? 'ok' : 'no', 1) + (ok ? 'Right. That\'s the C.A.R.E. way.' : 'That one\'s the trap. Compare the two lines.');
+  setTimeout(() => { if (careSel === k) { fillBack(ok, true); const f = $('#carepanel .qback button'); if (f) f.focus({preventScroll: true}); } }, RM ? 0 : 380);
   const card = $('#ct' + k); card.classList.remove('burst'); void card.offsetWidth; card.classList.add('burst');
   careStatus();
-});
-function pickCare(i, focus) {
+});function pickCare(i, focus) {
   const dir = i > careSel ? 1 : i < careSel ? -1 : 0; careSel = i; careSeen.add(i);
   $$('#care button').forEach((b, k) => { b.setAttribute('aria-selected', k === i); b.tabIndex = k === i ? 0 : -1; });
   const L = $('#ct' + i + ' .L'); L.classList.remove('flip'); void L.offsetWidth; L.classList.add('flip');
@@ -1292,11 +1637,50 @@ const OWN = [
   ['Clinical question', '"Should I take a smaller dose?"', 'Warm-transfer to a pharmacist. Never advise, never just refuse.'],
   ['Delivery', '"It never arrived, and it needs to stay cold."', 'Check tracking, flag the cold-chain risk, arrange a replacement.']
 ];
-$('#owners tbody').innerHTML = OWN.map((o, i) => `<tr><td data-l="Barrier"><b>${SVG(CATI[i], 16)}${o[0]}</b></td><td data-l="You'll hear">${o[1]}</td><td data-l="Your move">${o[2]}</td></tr>`).join('');
+function renderOwn() {
+  $('#owners').innerHTML = OWN.map((o, i) => `<button class="ocard" aria-expanded="false" data-i="${i}"><span class="oi">${SVG(CATI[i], 18)}</span><span class="ot"><b>${o[0]}</b><span class="oq">${o[1]}</span><span class="omv"><span><em>Your move</em>${o[2]}</span></span></span><span class="otap" aria-hidden="true"><span>Reveal</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></button>`).join('');
+  ownCount();
+}
+function ownCount() {
+  const n = $$('#owners .ocard[aria-expanded=true]').length;
+  $$('.opips i').forEach((p, k) => p.classList.toggle('on', k < n));
+  $('#owncount').textContent = n === OWN.length ? 'All 5 owned. Every barrier has a next step, and it\'s yours.' : `${n} of 5 moves revealed`;
+  $('.ownbar').classList.toggle('done', n === OWN.length);
+}
+$('#owners').onclick = e => {
+  const b = e.target.closest('.ocard'); if (!b) return;
+  const open = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', open);
+  b.classList.remove('pop'); void b.offsetWidth; if (open) b.classList.add('pop');
+  ownCount();
+};
+renderOwn();
 
 /* ---------- practice ---------- */
+/* pointer drag: lifts `card`, highlights the drop target under the pointer, calls onDrop(target) on release */
+function dragTo(card, targetSel, onDrop) {
+  card.addEventListener('pointerdown', e => {
+    if (e.button || !card.classList.contains('drag')) return;
+    const sx = e.clientX, sy = e.clientY; let over = null, moved = false;
+    card.setPointerCapture(e.pointerId);
+    const move = ev => {
+      const dx = ev.clientX - sx, dy = ev.clientY - sy;
+      if (!moved && Math.hypot(dx, dy) < 6) return;
+      if (!moved) { moved = true; card.classList.add('dragging'); document.body.classList.add('is-dragging'); }
+      card.style.transform = `translate(${dx}px,${dy}px) rotate(${Math.max(-6, Math.min(6, dx / 30))}deg) scale(1.03)`;
+      const t = document.elementsFromPoint(ev.clientX, ev.clientY).map(n => n.closest(targetSel)).find(Boolean) || null;
+      if (t !== over) { over?.classList.remove('over'); over = t; over?.classList.add('over'); }
+    };
+    const up = () => {
+      card.removeEventListener('pointermove', move); card.removeEventListener('pointerup', up); card.removeEventListener('pointercancel', up);
+      card.classList.remove('dragging'); document.body.classList.remove('is-dragging'); card.style.transform = '';
+      if (moved) card._nc = Date.now() + 400; /* swallow the click that follows a drag */
+      if (over) { over.classList.remove('over'); onDrop(over); }
+    };
+    card.addEventListener('pointermove', move); card.addEventListener('pointerup', up); card.addEventListener('pointercancel', up);
+  });
+}
 const CATS = ['Privacy', 'Prior auth', 'Affordability', 'Clinical', 'Delivery'];
-const SORT = [
+const SORT_POOL = [
   ['My insurance sent a letter saying they need more paperwork from my doctor.', 1, 'Insurance asking the prescriber for more information is a prior authorization. You chase the prescriber\'s office; the patient shouldn\'t have to.'],
   ['My husband usually handles this. Can you just tell him what\'s going on?', 0, 'Someone other than the patient wants health information. Verify the patient and get their consent before you share anything.'],
   ['The pharmacy said $640 for one month. That\'s half my rent.', 2, 'This is a cost barrier and a strong abandonment signal. Confirm insurance type and look for savings options.'],
@@ -1305,24 +1689,32 @@ const SORT = [
   ['The doctor\'s office says they sent everything, but insurance says they never got it.', 1, 'Still a prior authorization. You can bridge the gap by confirming the fax or portal submission with both sides.'],
   ['I read online that I can skip a week if I feel sick. Is that true?', 3, 'Even when it sounds like a simple yes or no, changing how a medication is taken is a pharmacist\'s call.']
 ];
-let sortState = {i: 0, res: []};
+/* one caller per barrier, picked from the pool and shuffled each round */
+let SORT = [];
+function newSort() { SORT = shuffle(CATS.map((_, c) => { const m = SORT_POOL.filter(x => x[1] === c); return m[Math.floor(Math.random() * m.length)]; })); sortState = {i: 0, res: []}; }
+let sortState; newSort();
 function renderSort() {
   const st = sortState, el = $('#sort');
-  const pips = `<div class="pips" aria-hidden="true">${SORT.map((_, k) => `<i class="${st.res[k] === true ? 'g' : st.res[k] === false ? 'r' : k === st.i ? 'c' : ''}"></i>`).join('')}</div>`;
+  const pips = `<div class="rhd"><span class="dot">Round 1 · Drag &amp; drop</span><h3>Spot the barrier in each call</h3></div><div class="pips" aria-hidden="true">${SORT.map((_, k) => `<i class="${st.res[k] === true ? 'g' : st.res[k] === false ? 'r' : k === st.i ? 'c' : ''}"></i>`).join('')}</div>`;
   if (st.i >= SORT.length) {
     const n = st.res.filter(Boolean).length;
-    S.sort = Math.max(S.sort || 0, n); save();
-    el.innerHTML = pips + `<div class="card" style="text-align:center;animation:rise .5s var(--ease)"><h3 style="font-size:28px">${n} of ${SORT.length} spotted</h3><p class="mut" style="margin-top:8px">${n === SORT.length ? 'Sharp ears. You\'re ready for the live call.' : n >= 5 ? 'Solid. Notice the ones you missed: they tend to sound like simple questions.' : 'Worth another round: in the call, each barrier needs a different move.'}</p><div class="row" style="justify-content:center;margin-top:16px"><button class="btn" id="sortagain">Try again</button><button class="btn pri" data-go="4">Go to the live call</button></div></div>`;
-    $('#sortagain').onclick = () => { sortState = {i: 0, res: []}; renderSort(); };
+    if (n >= (S.sort || 0)) S.sortCats = SORT.map((q, k) => st.res[k] ? q[1] : -1).filter(c => c >= 0); S.sort = Math.max(S.sort || 0, n); save();
+    el.innerHTML = pips + `<div class="card" style="text-align:center;animation:rise .5s var(--ease)"><h3 style="font-size:28px">${n} of ${SORT.length} spotted</h3><p class="mut" style="margin-top:8px">${n === SORT.length ? 'Sharp ears. Now match each barrier to its move.' : n >= 4 ? 'Solid. Notice the ones you missed: they tend to sound like simple questions.' : 'Worth another round: in the call, each barrier needs a different move.'}</p><div class="row" style="justify-content:center;margin-top:16px"><button class="btn" id="sortagain">Try again</button><button class="btn pri" id="sortr2">Next: Round 2 matching</button></div></div>`;
+    $('#sortagain').onclick = () => { newSort(); renderSort(); };
+    $('#sortr2').onclick = () => { $('#match').scrollIntoView({block: 'start', behavior: RM ? 'auto' : 'smooth'}); const f = $('#match .mi'); if (f) f.focus({preventScroll: true}); };
     return;
   }
   const q = SORT[st.i];
-  el.innerHTML = pips + `<p class="mut small sorthd"><span>Caller ${st.i + 1} of ${SORT.length}</span><span id="sortstk">${STREAK(streakOf(st.res.slice(0, st.i)))}</span></p><div class="quote" style="animation:rise .45s var(--ease)"><span class="qav" role="img" aria-label="Caller"></span><span class="q">${esc(q[0])}</span></div><div class="cats" role="group" aria-label="Barrier type">${CATS.map((c, k) => `<button data-k="${k}">${SVG(CATI[k], 17)}${c}</button>`).join('')}</div><div id="sortfb" aria-live="polite"></div>`;
+  el.innerHTML = pips + `<p class="mut small sorthd"><span id="sortstk">${STREAK(streakOf(st.res.slice(0, st.i)))}</span></p><div class="quote"><span class="qn">Caller <b>${st.i + 1}</b> of ${SORT.length}</span><span class="qav" role="img" aria-label="Caller"></span><span class="q">${esc(q[0])}</span><span class="qslot" aria-hidden="true"><span class="qsl"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>Drop answer here</span></span></div><p class="draghint"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>Drag a barrier onto the call, or tap one</p><div class="cats chipsd" role="group" aria-label="Barrier type">${CATS.map((c, k) => `<button class="drag" data-k="${k}" style="--d:${(k * .37).toFixed(2)}s">${SVG(CATI[k], 18)}<span>${c}</span></button>`).join('')}</div><div id="sortfb" aria-live="polite"></div>`;
   speakAll(el, 120);
-  $('.cats', el).onclick = e => {
-    const b = e.target.closest('button'); if (!b || b.disabled) return;
+  $$('.cats button', el).forEach(b => dragTo(b, '.qslot', () => answer(b)));
+  $('.cats', el).onclick = e => { const b = e.target.closest('button'); if (!b || b.disabled || b._nc > Date.now()) return; answer(b); };
+  function answer(b) {
+    if (b.disabled) return;
     const k = +b.dataset.k, ok = k === q[1];
     $$('.cats button', el).forEach(x => { x.disabled = true; if (+x.dataset.k === q[1]) x.classList.add('good'); });
+    $$('.cats button', el).forEach(x => x.classList.remove('drag')); $('.draghint', el).classList.add('gone');
+    const sl = $('.qslot', el); sl.classList.add('filled', ok ? 'ok' : 'no'); sl.innerHTML = ok ? `<span class="qfill">${SVG(CATI[k], 16)}${CATS[k]}</span>` : `<span class="qfill"><s>${CATS[k]}</s></span><span class="qfix">${SVG(CATI[q[1]], 16)}${CATS[q[1]]}</span>`;
     if (!ok) b.classList.add('bad'); else { const av = $('.qav', el); if (av) { av.classList.add('won'); av.setAttribute('aria-label', 'Caller, answered'); } }
     st.res[st.i] = ok;
     $('#sortfb').innerHTML = `<div class="fb ${ok ? 'ok' : 'no'}">${MARK(ok ? 'ok' : 'no')}<div><strong>${ok ? 'Nice catch: ' : 'Missed it. It\'s '}${CATS[q[1]]}.${ok ? STREAK(streakOf(st.res)) : ''}</strong>${q[2]}</div></div><div class="row" style="margin-top:12px"><button class="btn pri" id="sortnext">${st.i === SORT.length - 1 ? 'See results' : PHI + 'Next caller'}</button></div>`;
@@ -1422,8 +1814,19 @@ function startTimer() {
   clearInterval(tick); sim.t0 = Date.now();
   tick = setInterval(() => { const s = Math.floor((Date.now() - sim.t0) / 1000); $('#timer').textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }, 500);
 }
+/* decision progress strip: one segment per decision, coloured by move quality */
+function cprog(cur, just) {
+  const n = SCENES.length, done = sim.picks.length;
+  $('#cpseg').innerHTML = SCENES.map((sc, k) => {
+    const c = k < done ? 's' + sc.ch[sim.picks[k]].s : (k === cur ? 'cur' : '');
+    return `<i class="${c}${just && k === done - 1 ? ' just' : ''}"></i>`;
+  }).join('');
+  const strong = sim.picks.filter((p, k) => SCENES[k].ch[p].s === 2).length;
+  $('#cpl').innerHTML = cur >= 0 ? `Decision <b>${cur + 1}</b> / ${n}` : done ? `<b>${done}</b> / ${n} decided` : `${n} decisions`;
+  $('#cpk').textContent = done ? `${strong} strong` : '';
+}
 function simIntro() {
-  simTok++; clearInterval(tick); sim = newSim(); renderRec.prev = null;
+  simTok++; clearInterval(tick); sim = newSim(); renderRec.prev = null; cprog(-1);
   $('#log').innerHTML = ''; $('#ending').innerHTML = ''; $('#timer').textContent = '00:00';
   $('#call').classList.remove('live'); $('#callst').textContent = 'Incoming call · Patient line';
   renderRec();
@@ -1437,7 +1840,8 @@ async function scene(tok) {
   if (sc.crm) { Object.assign(sim.crm, sc.crm); renderRec(); }
   if (!await say(sc.lines, tok)) return;
   const order = shuffle([0, 1, 2]);
-  $('#act').innerHTML = `<div class="ask"><i>${sc.k}</i>${sc.ask} · decision ${sim.i + 1} of ${SCENES.length}</div>` + order.map((k, n) => `<button class="opt" style="--i:${n}" data-k="${k}">${esc(sc.ch[k].t)}</button>`).join('');
+  cprog(sim.i);
+  $('#act').innerHTML = `<div class="ask"><i>${sc.k}</i>${sc.ask}</div>` + order.map((k, n) => `<button class="opt" style="--i:${n}" data-k="${k}">${esc(sc.ch[k].t)}</button>`).join('');
   $$('.opt').forEach(b => b.onclick = () => choose(+b.dataset.k, tok));
   const first = $('.opt'); if (first) first.focus({preventScroll: true}); reveal();
 }
@@ -1452,6 +1856,7 @@ async function choose(k, tok) {
   sim.score += c.s; sim.picks.push(k);
   if (c.crm) Object.assign(sim.crm, c.crm);
   if (c.flag) sim.flags.push(c.flag);
+  cprog(-1, true);
   await sleep(250); if (tok !== simTok) return;
   renderRec(sim.trust - before);
   if (!await say(c.re, tok)) return;
@@ -1500,6 +1905,63 @@ function end(tok) {
 simIntro();
 
 /* ---------- check ---------- */
+/* practice round 2: match each barrier to the move that owns it (either side first). Points, combo, accuracy and an attempt log. */
+let mt;
+const MCK = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+const MX = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+function renderMatch() {
+  const order = shuffle(OWN.map((_, k) => k));
+  mt = {sel: null, n: 0, miss: 0, combo: 0, pts: 0, log: []};
+  $('#match').classList.remove('complete');
+  $('#match').innerHTML = `<div class="mhd"><div><span class="dot">Round 2 · Matching</span><h3>Match each barrier to your move</h3><p class="mut small">Pick a barrier, then the move that owns it. Either side first. Chain correct matches for a combo bonus.</p></div><div class="mhud"><span class="mpts"><b id="mpts">0</b> pts</span><span class="macc" id="macc">No attempts yet</span><span class="mcombo" id="mcombo" aria-hidden="true"></span></div></div>
+  <div class="mtrk"><span class="mtl">Attempts</span><span class="mlog" id="mlog"></span><span class="mtc" id="mtc">0/${OWN.length} matched</span></div>
+  <div class="mgrid"><div class="mcol" role="group" aria-label="Barriers">${OWN.map((o, k) => `<button class="mi mb" style="grid-row:${k + 1}" data-k="${k}" data-side="b" aria-pressed="false"><span class="oi">${SVG(CATI[k], 26)}</span><span class="mt"><b>${o[0]}</b><small>${esc(o[1])}</small></span><span class="mno" aria-hidden="true"></span></button>`).join('')}</div>
+  <div class="mcol" role="group" aria-label="Moves">${order.map((k, r) => `<button class="mi mm" style="grid-row:${r + 1}" data-k="${k}" data-side="m" aria-pressed="false"><span class="mno" aria-hidden="true"></span><span class="mt">${esc(OWN[k][2])}</span></button>`).join('')}</div></div>
+  <div class="mdone" id="mdone" aria-live="polite"></div>`;
+  matchScore();
+}
+function matchScore() {
+  const tries = mt.log.length, acc = tries ? Math.round(mt.n / tries * 100) : 0;
+  $('#mpts').textContent = mt.pts;
+  $('#macc').innerHTML = tries ? `<b>${acc}%</b> accuracy · <span class="ok">${mt.n} right</span> · <span class="no">${mt.miss} missed</span>` : 'No attempts yet';
+  $('#mlog').innerHTML = mt.log.map((ok, i) => `<i class="${ok ? 'ok' : 'no'}${i === tries - 1 ? ' new' : ''}">${ok ? MCK : MX}</i>`).join('') + (mt.n < OWN.length ? '<i class="next"></i>' : '');
+  $('#mtc').textContent = `${mt.n}/${OWN.length} matched`;
+  if (mt.n === OWN.length) {
+    $('#match').classList.add('complete');
+    const C = 2 * Math.PI * 26, msg = mt.miss === 0 ? 'Flawless. Every barrier has an owner.' : mt.miss <= 2 ? 'Nicely done. One or two crossed wires.' : 'All matched. Play again to tighten up your accuracy.';
+    $('#mdone').innerHTML = `<div class="mwin"><span class="mring"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" class="trk"/><circle cx="32" cy="32" r="26" class="val" stroke-dasharray="${C}" stroke-dashoffset="${C}"/></svg><b>${acc}%</b></span><div><b>${msg}</b><span><span class="ok">${mt.n} right</span> · <span class="no">${mt.miss} missed</span> · ${mt.pts} points</span></div><span class="mwbtn"><button class="btn" id="magain">Play again</button><button class="btn pri" data-go="4">Go to the live call</button></span></div>`;
+    requestAnimationFrame(() => requestAnimationFrame(() => { const v = $('#mdone .val'); if (v) v.style.strokeDashoffset = C * (1 - acc / 100); }));
+    $('#magain').onclick = () => { renderMatch(); $('#match').scrollIntoView({block: 'nearest', behavior: RM ? 'auto' : 'smooth'}); };
+  }
+}
+function comboPop(txt, miss) {
+  const c = $('#mcombo'); c.textContent = txt; c.classList.toggle('miss', !!miss); c.classList.remove('go'); void c.offsetWidth; c.classList.add('go');
+}
+$('#match').onclick = e => {
+  const b = e.target.closest('.mi'); if (!b || b.classList.contains('done')) return;
+  const s = mt.sel;
+  if (!s || s === b || s.dataset.side === b.dataset.side) {
+    if (s) { s.classList.remove('sel'); s.setAttribute('aria-pressed', 'false'); }
+    if (s === b) { mt.sel = null; return; }
+    mt.sel = b; b.classList.add('sel'); b.setAttribute('aria-pressed', 'true'); return;
+  }
+  const pair = [s, b]; mt.sel = null;
+  pair.forEach(x => { x.classList.remove('sel'); x.setAttribute('aria-pressed', 'false'); });
+  if (s.dataset.k === b.dataset.k) {
+    mt.n++; mt.combo++; mt.log.push(true);
+    const gain = 100 + (mt.combo > 1 ? (mt.combo - 1) * 50 : 0); mt.pts += gain;
+    const k = +s.dataset.k, mv = pair.find(x => x.dataset.side === 'm');
+    pair.forEach(x => { x.classList.add('done'); x.disabled = true; });
+    $('.mno', pair.find(x => x.dataset.side === 'b')).innerHTML = MCK;
+    $('.mno', mv).innerHTML = SVG(CATI[k], 16);
+    comboPop(mt.combo > 1 ? `Combo ×${mt.combo}  +${gain}` : `+${gain}`);
+  } else {
+    mt.miss++; mt.combo = 0; mt.log.push(false);
+    pair.forEach(x => { x.classList.remove('wrong'); void x.offsetWidth; x.classList.add('wrong'); clearTimeout(x._w); x._w = setTimeout(() => x.classList.remove('wrong'), 600); });
+    comboPop('Miss · combo reset', true);
+  }
+  matchScore();
+};renderMatch();
 const QS = [
   {q:'A man calls: "I\'m calling for my dad. He\'s right here." The father confirms his name and date of birth. What do you do next?', o:[
     ['Ask the father for permission to discuss his prescription with his son on this call, and note it.', 1, 'The verified patient gives consent for this call, and you document it. That\'s C, done right.'],
@@ -1537,43 +1999,67 @@ const QS = [
     ['Give the patient the shipping carrier\'s number so they can file a damage claim for a replacement.', 0, 'Hands the problem back to the patient while the therapy start slips.'],
     ['Apologize, add a note to the account, and flag the delivery address so the courier takes extra care on the next refill.', 0, 'Acknowledges the problem, but nothing gets resolved before the first dose.']]}
 ];
-const NEED = Math.ceil(QS.length * 0.8);
-let qs;
-function startQuiz() { qs = {i: 0, right: 0, order: QS.map(q => shuffle(q.o.map((_, k) => k)))}; renderQ(); }
+const NEED = 5, QT = 60;
+let qs, qtick;
+const CLK = SVG('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/>', 16), FLM = SVG('<path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-4 2.5-5 .3 1.6 1 2.6 2 3 .5-3-1-5.5.5-8z"/>', 16);
+function startQuiz() { clearInterval(qtick); qs = {i: 0, right: 0, pts: 0, streak: 0, best: 0, log: [], order: QS.map(q => shuffle(q.o.map((_, k) => k)))}; renderQ(); }
+function qhud() {
+  return `<div class="qhud"><div class="qtimer" id="qtimer" style="--p:1"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" class="trk"/><circle cx="24" cy="24" r="20" class="val"/></svg><b id="qsec">${QT}</b></div>
+  <div class="qmid"><div class="qsteps" aria-hidden="true">${QS.map((_, k) => { const l = qs.log[k]; return `<i class="${l ? (l.ok ? 'ok' : l.to ? 'to' : 'no') : k === qs.i ? 'cur' : ''}"></i>`; }).join('')}</div><span class="mut small">Call ${Math.min(qs.i + 1, QS.length)} of ${QS.length}</span></div>
+  <div class="qscore"><span class="qstreak${qs.streak > 1 ? ' on' : ''}" id="qstreak">${FLM}<b>${qs.streak}</b></span><span class="qpts"><b id="qpts">${qs.pts}</b> pts</span><span class="qgain" id="qgain" aria-hidden="true"></span></div></div>`;
+}
 function renderQ() {
-  const el = $('#quiz');
-  if (qs.i >= QS.length) {
-    const n = qs.right, pass = n >= NEED, pct = Math.round(n / QS.length * 100);
-    S.check = Math.max(S.check ?? 0, n); save();
-    const C = 2 * Math.PI * 62;
-    el.innerHTML = `<div class="score"><div class="ring"><svg viewBox="0 0 150 150"><circle class="tr" cx="75" cy="75" r="62"/><circle class="vl" cx="75" cy="75" r="62" stroke="${pass ? 'var(--ok)' : 'var(--red)'}" stroke-dasharray="${C}" stroke-dashoffset="${C}"/></svg><b>${n}/${QS.length}</b></div><div><h3 style="font-size:28px" id="qh" tabindex="-1">${pass ? 'Mastery reached' : 'Not quite yet'}</h3><p class="mut" style="margin-top:6px">${pct}% · ${pass ? 'You\'re applying C.A.R.E. in new situations, which is the real test.' : `You need ${NEED} of ${QS.length}. Review the rationale you missed, then try again. The order changes each time.`}</p><div class="row" style="margin-top:14px"><button class="btn" id="qagain">${pass ? 'Retake' : 'Try again'}</button>${pass ? '<button class="btn pri" data-go="6">Apply it tomorrow</button>' : '<button class="btn" data-go="2">Review C.A.R.E.</button>'}</div></div></div>`;
-    requestAnimationFrame(() => requestAnimationFrame(() => { const v = $('.vl', el); if (v) v.style.strokeDashoffset = C * (1 - n / QS.length); }));
-    $('#qagain').onclick = startQuiz;
-    return;
-  }
+  const el = $('#quiz'); clearInterval(qtick);
+  if (qs.i >= QS.length) return quizResults();
   const q = QS[qs.i], ord = qs.order[qs.i];
-  el.innerHTML = `<div class="pips" aria-hidden="true">${QS.map((_, k) => `<i class="${k < qs.i ? 'c' : k === qs.i ? 'r' : ''}"></i>`).join('')}</div><p class="mut small">Question ${qs.i + 1} of ${QS.length}</p><h3 style="font-size:clamp(19px,2.2vw,23px);margin-top:6px;line-height:1.3" tabindex="-1" id="qh">${esc(q.q)}</h3><div class="qopts">${ord.map((k, n) => `<button data-k="${k}"><b>${'ABCD'[n]}</b><span>${esc(q.o[k][0])}</span></button>`).join('')}</div><div id="qfb" aria-live="polite"></div>`;
-  $('.qopts', el).onclick = e => {
-    const b = e.target.closest('button'); if (!b || b.disabled) return;
-    const k = +b.dataset.k, o = q.o[k], best = q.o.find(x => x[1]);
+  el.innerHTML = `${qhud()}<div class="qbody"><h3 class="qq" tabindex="-1" id="qh">${esc(q.q)}</h3><div class="qopts">${ord.map((k, n) => `<button data-k="${k}"><b>${'ABCD'[n]}</b><span>${esc(q.o[k][0])}</span></button>`).join('')}</div><div id="qfb" aria-live="polite"></div></div>`;
+  let left = QT * 10; const T = $('#qtimer'), sec = $('#qsec');
+  qtick = setInterval(() => {
+    if (document.hidden || !$('#v-check').offsetParent) return;
+    left--; T.style.setProperty('--p', left / (QT * 10)); sec.textContent = Math.ceil(left / 10);
+    T.classList.toggle('warn', left <= 150); T.classList.toggle('crit', left <= 50);
+    if (left <= 0) { clearInterval(qtick); answer(null); }
+  }, 100);
+  const answer = b => {
+    clearInterval(qtick);
+    const k = b ? +b.dataset.k : -1, o = b ? q.o[k] : null, best = q.o.find(x => x[1]), ok = !!(o && o[1]), used = QT - left / 10;
     $$('.qopts button', el).forEach(x => { x.disabled = true; if (q.o[+x.dataset.k][1]) x.classList.add('good'); });
-    if (!o[1]) b.classList.add('bad'); else qs.right++; (qs.res = qs.res || [])[qs.i] = !!o[1];
-    $('#qfb').innerHTML = `<div class="fb ${o[1] ? 'ok' : 'no'}">${MARK(o[1] ? 'ok' : 'no')}<div><strong>${o[1] ? 'Correct!' : 'Not the best choice.'}${o[1] ? STREAK(streakOf(qs.res)) : ''}</strong>${esc(o[2])}${o[1] ? '' : ' <br><b>Best answer: ' + 'ABCD'[ord.indexOf(q.o.indexOf(best))] + '.</b> ' + esc(best[0]) + ' ' + esc(best[2])}</div></div><div class="row" style="margin-top:12px"><button class="btn pri" id="qnext">${qs.i === QS.length - 1 ? 'See my score' : 'Next question'}</button></div>`;
+    let gain = 0;
+    if (ok) { qs.right++; qs.streak++; qs.best = Math.max(qs.best, qs.streak); const sp = Math.round(50 * left / (QT * 10)), st = (qs.streak - 1) * 25; gain = 100 + sp + st; qs.pts += gain; }
+    else { qs.streak = 0; if (b) b.classList.add('bad'); }
+    qs.log[qs.i] = {ok, to: !b, t: used};
+    T.classList.add('stop'); $('#qpts').textContent = qs.pts;
+    const sk = $('#qstreak'); $('b', sk).textContent = qs.streak; sk.classList.toggle('on', qs.streak > 1);
+    const g = $('#qgain'); g.textContent = ok ? `+${gain}` : !b ? 'Time!' : 'Miss'; g.className = 'qgain go' + (ok ? '' : ' miss');
+    const st = $$('.qsteps i', el)[qs.i]; st.className = ok ? 'ok' : !b ? 'to' : 'no';
+    const head = ok ? `Correct! +${gain}${qs.streak > 1 ? ` · ${qs.streak} in a row` : ''}` : !b ? 'Out of time.' : 'Not the best choice.';
+    $('#qfb').innerHTML = `<div class="fb ${ok ? 'ok' : 'no'}">${MARK(ok ? 'ok' : 'no')}<div><strong>${head}</strong>${o ? esc(o[2]) : ''}${ok ? '' : ` <br><b>Best answer: ${'ABCD'[ord.indexOf(q.o.indexOf(best))]}.</b> ${esc(best[0])} ${esc(best[2])}`}</div></div><div class="row" style="margin-top:12px"><button class="btn pri" id="qnext">${qs.i === QS.length - 1 ? 'See my results' : 'Next call'}</button></div>`;
     $('#qnext').onclick = () => { qs.i++; renderQ(); const h = $('#qh'); if (h) h.focus({preventScroll: true}); };
     $('#qnext').focus({preventScroll: true});
   };
+  $('.qopts', el).onclick = e => { const b = e.target.closest('button'); if (b && !b.disabled) answer(b); };
+}
+function quizResults() {
+  const el = $('#quiz'), n = qs.right, pass = n >= NEED, pct = Math.round(n / QS.length * 100);
+  const pb = qs.pts > (S.checkPts || 0);
+  S.check = Math.max(S.check ?? 0, n); S.checkPts = Math.max(S.checkPts || 0, qs.pts); save();
+  const avg = Math.round(qs.log.reduce((s, l) => s + l.t, 0) / QS.length);
+  const rank = n === QS.length ? ['Gold', 'Flawless. Every call handled the C.A.R.E. way.'] : pass ? ['Certified', 'You\'re applying C.A.R.E. in new situations, which is the real test.'] : n === NEED - 1 ? ['Almost there', `You need ${NEED} of ${QS.length}. Review what you missed, then go again. The order changes each time.`] : ['Keep training', `You need ${NEED} of ${QS.length}. Revisit C.A.R.E., then try again.`];
+  const C = 2 * Math.PI * 62;
+  el.innerHTML = `<div class="qres ${pass ? 'pass' : 'fail'}"><div class="ring"><svg viewBox="0 0 150 150"><circle class="tr" cx="75" cy="75" r="62"/><circle class="vl" cx="75" cy="75" r="62" stroke="${pass ? 'var(--ok)' : 'var(--red)'}" stroke-dasharray="${C}" stroke-dashoffset="${C}"/></svg><b>${n}/${QS.length}</b></div>
+  <div><span class="qrank">${SVG('<path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/>', 14)}${rank[0]}</span>${pb ? '<span class="qpb">New personal best</span>' : ''}<h3 id="qh" tabindex="-1">${pass ? 'Mastery reached' : 'Not quite yet'}</h3><p class="mut">${rank[1]}</p></div></div>
+  <div class="qstats"><div><b class="cnt" data-to="${qs.pts}">0</b><span>points</span></div><div><b>${pct}%</b><span>accuracy</span></div><div><b>${avg}s</b><span>avg per call</span></div><div><b>${qs.best}</b><span>best streak</span></div></div>
+  <ol class="qlog">${qs.log.map((l, k) => `<li class="${l.ok ? 'ok' : l.to ? 'to' : 'no'}" style="--d:${k * .07}s"><i>${l.ok ? '✓' : l.to ? '⏱' : '✕'}</i><span>Call ${k + 1}</span><em>${Math.round(l.t)}s</em></li>`).join('')}</ol>
+  <div class="row" style="margin-top:18px"><button class="btn" id="qagain">${pass ? 'Beat my score' : 'Try again'}</button>${pass ? '<button class="btn pri" data-go="6">Apply it tomorrow</button>' : '<button class="btn pri" data-go="2">Review C.A.R.E.</button>'}</div>`;
+  requestAnimationFrame(() => requestAnimationFrame(() => { const v = $('.vl', el); if (v) v.style.strokeDashoffset = C * (1 - n / QS.length); }));
+  const cn = $('.cnt', el), to = qs.pts, t0 = performance.now();
+  const step = now => { const p = Math.min(1, (now - t0) / 1100); cn.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); };
+  RM ? cn.textContent = to : requestAnimationFrame(step);
+  $('#qagain').onclick = () => { startQuiz(); const h = $('#qh'); if (h) h.focus({preventScroll: true}); };
 }
 startQuiz();
-
 /* ---------- apply ---------- */
 const STARTERS = ['If I\'m about to open a record, then I verify two identifiers first, even with regulars', 'If a caller mentions cost, then I ask about coverage type before any savings talk', 'If I hear a dosing, side-effect, or storage question, then I offer a pharmacist warm transfer', 'Before I end a call, I set a dated follow-up task and say the time out loud'];
-$('#starters').innerHTML = STARTERS.map(s => `<button>${s}</button>`).join('');
-$('#starters').onclick = e => { const b = e.target.closest('button'); if (!b) return; const t = $('#commit'); t.value = 'On my next shift I will ' + b.textContent.charAt(0).toLowerCase() + b.textContent.slice(1) + '.'; t.dispatchEvent(new Event('input')); t.focus(); };
-$('#commit').value = S.commit || '';
-let ct; $('#commit').addEventListener('input', e => { S.commit = e.target.value; save(); clearTimeout(ct); ct = setTimeout(() => { $('#savedmsg').textContent = 'Saved on this device.'; }, 400); });
-const CHK = ['Put the C.A.R.E. pocket card where you can see it during calls', 'Know how to start a warm transfer to the pharmacist queue', 'Have the savings-program eligibility rules open in a tab', 'Tell your team lead your commitment, so QA can listen for it'];
-$('#chk').innerHTML = CHK.map((c, i) => `<li><label><input type="checkbox" id="ck${i}" ${S.list.includes(i) ? 'checked' : ''}><span>${c}</span></label></li>`).join('');
-$('#chk').addEventListener('change', e => { const i = +e.target.id.slice(2); S.list = e.target.checked ? [...new Set([...S.list, i])] : S.list.filter(x => x !== i); save(); });
 const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>';
 function renderStars() { $('#stars').innerHTML = [1,2,3,4,5].map(n => `<button role="radio" aria-checked="${S.l1 === n}" tabindex="${(S.l1 || 1) === n ? 0 : -1}" aria-label="${n} of 5" class="${n <= S.l1 ? 'on' : ''}" data-n="${n}">${STAR}</button>`).join(''); $('#starmsg').textContent = S.l1 ? ['', 'Thanks. Your feedback shapes the next version.', 'Thanks. Your feedback shapes the next version.', 'Thanks for rating.', 'Glad it helps.', 'Glad it helps. Share it with a teammate.'][S.l1] : ''; }
 $('#stars').onkeydown = e => { const d = {ArrowRight:1, ArrowUp:1, ArrowLeft:-1, ArrowDown:-1}[e.key]; if (!d) return; e.preventDefault(); S.l1 = Math.max(1, Math.min(5, (S.l1 || 0) + d)); save(); renderStars(); $('#stars button[data-n="' + S.l1 + '"]').focus(); };
@@ -1591,24 +2077,46 @@ $('#copy').onclick = async () => {
 $('#post').innerHTML = scale('post');
 $('#post').addEventListener('change', e => { const m = e.target.name.match(/^post(\d)$/); if (m) { S.post[m[1]] = +e.target.value; save(); renderApply(); } });
 function renderDeltas() {
-  $('#deltas').innerHTML = SKILLS.map((s, k) => {
-    const a = S.pre[k] || 0, b = S.post[k] || 0, d = b && a ? b - a : null;
-    return `<div class="dbar"><span>${s}</span><b style="white-space:nowrap">${d === null ? (a ? 'Before ' + a + '/5' : 'Not rated') : (d > 0 ? '+' : '') + d}</b><div class="tk"><i class="a" style="width:${a * 20}%"></i><i class="b" style="width:${b * 20}%"></i></div></div>`;
-  }).join('');
+  $$('#post .rate').forEach((fs, k) => { const old = $('.dchip', fs); if (old) old.remove(); fs.insertAdjacentHTML('beforeend', dchip(k)); });
 }
+function dchip(k) {
+  const a = S.pre[k] || 0, b = S.post[k] || 0, d = a && b ? b - a : null;
+  return `<p class="dchip ${d === null ? '' : d > 0 ? 'up' : d < 0 ? 'dn' : 'eq'}">${a ? `Before <b>${a}</b>` : 'No warm-up rating'}${b ? ` → Now <b>${b}</b>` : ''}${d === null ? '' : `<em>${d > 0 ? '+' : ''}${d}</em>`}</p>`;
+}
+const RCHK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
+function rring(frac, col, label) { const C = 2 * Math.PI * 44; return `<span class="rr" style="--c:${col}"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" class="t"/><circle cx="50" cy="50" r="44" class="v" stroke-dasharray="${C}" stroke-dashoffset="${C}" data-off="${C * (1 - Math.max(0, Math.min(1, frac)))}"/></svg><b>${label}</b></span>`; }
 function renderApply() {
-  const sm = S.sim, ck = S.check;
-  const endT = sm ? {saved: 'Script saved', risk: 'Script at risk', lost: 'Script abandoned'}[sm.end] : 'Not played';
+  const sm = S.sim, ck = S.check, sort = S.sort === null || S.sort === undefined ? null : Math.min(S.sort, 5);
   const both = SKILLS.map((_, k) => k).filter(k => S.pre[k] && S.post[k]);
   const dv = both.length ? both.reduce((t, k) => t + S.post[k] - S.pre[k], 0) / both.length : null;
-  const conf = dv === null ? '—' : (dv >= 0 ? '+' : '') + dv.toFixed(1);
-  $('#res').innerHTML = `<div class="card"><span class="mut small">Live call</span><b style="color:${sm ? {saved:'var(--ok)', risk:'var(--warn)', lost:'var(--redt)'}[sm.end] : 'var(--mut)'}">${endT}</b><p>${sm ? `Score ${sm.score}/12, trust ${sm.trust}, ${sm.flags} flag${sm.flags === 1 ? '' : 's'}.` : '<button class="btn" data-go="4" style="min-height:40px">Play the call</button>'}</p></div><div class="card"><span class="mut small">Scenario check</span><b>${ck === null ? '—' : ck + '/' + QS.length}</b><p>${ck === null ? 'Not taken yet.' : ck >= NEED ? 'Mastery reached.' : 'Mastery is ' + NEED + ' of ' + QS.length + '. Try again any time.'}</p></div><div class="card"><span class="mut small">Barrier drill / confidence</span><b>${S.sort === null ? '—' : S.sort + '/7'} <span style="font-size:.6em;color:var(--mut)">· ${conf}</span></b><p>Best drill score, and average confidence change once you rate yourself again below.</p></div>`;
+  const simOk = sm && sm.end === 'saved', ckOk = ck !== null && ck >= NEED, drOk = sort !== null && sort >= 4;
+  const endT = sm ? {saved: 'Script saved', risk: 'Script at risk', lost: 'Script abandoned'}[sm.end] : '';
+  const simCol = sm ? {saved: '#2fc596', risk: '#f5b544', lost: '#ff5c7f'}[sm.end] : '#3a4b5c';
+  const ICO = {call: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>', test: '<path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path d="m8.5 12 2.5 2.5 4.5-5"/>', drill: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>'};
+  const tile = (cls, ok, ico, kick, vis, badge, line, empty) => `<div class="rt ${cls}${ok ? ' won' : ''}${empty ? ' empty' : ''}"><div class="rth"><span class="rti">${SVG(ICO[ico], 18)}</span><span class="rk">${kick}</span></div><div class="rvis">${vis}</div>${badge ? `<span class="rb">${ok ? RCHK : ''}${badge}</span>` : ''}<p>${line}</p></div>`;
+  const EMB = e => { const mark = {saved: '<path d="m38.6 45.2 3.6 3.6 7.4-7.6" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>', risk: '<path d="M44 39.6v6M44 50h.01" stroke="#06281d" stroke-width="3.4" fill="none" stroke-linecap="round"/>', lost: '<path d="m40.2 41.2 7.6 7.6M47.8 41.2l-7.6 7.6" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round"/>'}[e];
+    return `<svg class="emb" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="embp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dde6ef"/></linearGradient><radialGradient id="embh" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+      <path d="M15 10a4 4 0 0 1 4-4h17l10 10v30a4 4 0 0 1-4 4H19a4 4 0 0 1-4-4z" fill="url(#embp)"/><path d="M36 6v7a3 3 0 0 0 3 3h7z" fill="#b9c7d4"/>
+      <text x="20" y="25" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="11" fill="${simCol}" stroke="${simCol}" stroke-width=".3">Rx</text>
+      <rect x="20" y="30" width="18" height="2.6" rx="1.3" fill="#a9b7c5"/><rect x="20" y="35.5" width="13" height="2.6" rx="1.3" fill="#c3cdd8"/><rect x="20" y="41" width="9" height="2.6" rx="1.3" fill="#c3cdd8"/>
+      <g class="seal"><circle cx="44" cy="45" r="12.5" fill="#0f1d2a"/><circle cx="44" cy="45" r="10.5" fill="${simCol}"/><circle cx="44" cy="45" r="10.5" fill="url(#embh)"/>${mark}</g>
+      ${e === 'saved' ? '<g class="spk" fill="#fff"><path d="M53 9l1.2 3 3 1.2-3 1.2-1.2 3-1.2-3-3-1.2 3-1.2z"/><path d="M9 20l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z" style="animation-delay:.5s"/><path d="M57 27l.7 1.6 1.6.7-1.6.7-.7 1.6-.7-1.6-1.6-.7 1.6-.7z" style="animation-delay:1s"/></g>' : ''}</svg>`; };
+  const callVis = () => `<span class="rout" style="--c:${simCol}">${rring(sm.trust / 100, simCol, EMB(sm.end))}</span><b class="rotxt" style="color:${simCol}">${endT}</b>`;
+  const callStats = () => `<span class="rstats"><span><b>${sm.score}<small>/12</small></b>strong moves</span><span><b>${sm.trust}</b>trust</span><span><b>${sm.flags}</b>flag${sm.flags === 1 ? '' : 's'}</span></span>`;
+  const testVis = n => `<div class="rseg" aria-hidden="true">${QS.map((_, i) => `<i class="${i < n ? 'on' : ''}${i === NEED - 1 ? ' pass' : ''}" style="--d:${.2 + i * .08}s"><svg viewBox="0 0 26 30"><path class="shp" d="M13 1.5 24 5.5v8.5c0 7-4.6 12.4-11 14.5C6.6 26.4 2 21 2 14V5.5z"/>${i < n ? '<path class="shk" d="m8.5 14.5 3 3 6-6.5"/>' : ''}</svg></i>`).join('')}<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="shg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a7c"/><stop offset="1" stop-color="#b8143a"/></linearGradient></defs></svg></div><div class="rbig"><b>${n}</b><small>/${QS.length}</small></div><span class="rcap"><span class="pflag"></span>${NEED} needed to pass</span>`;
+  const drillVis = n => `<div class="rbar" aria-hidden="true">${CATS.map((c, i) => `<span class="${(S.sortCats ? S.sortCats.includes(i) : i < n) ? 'on' : ''}" style="--d:${.25 + i * .1}s">${SVG(CATI[i], 18)}</span>`).join('')}</div><div class="rbig"><b>${n}</b><small>/5</small></div><span class="rcap">barriers spotted</span>`;
+  $('#res').innerHTML = `<div class="rhero"><div class="rhtop"><span class="rhi">${SVG('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>', 22)}</span><h3>Your results</h3></div>
+  <div class="rgrid">
+  ${sm ? tile('t-call', simOk, 'call', 'Live call', callVis(), '', callStats()) : tile('t-call', false, 'call', 'Live call', rring(0, simCol, '–'), 'Not played yet', '<button class="btn pri" data-go="4">Play the call</button>', true)}
+  ${ck !== null ? tile('t-test', ckOk, 'test', 'Final skills test', testVis(ck), ck === QS.length ? 'Gold' : ckOk ? 'Certified' : 'Not yet', S.checkPts ? `Best run <b>${S.checkPts.toLocaleString()}</b> pts` : 'Mastery reached') : tile('t-test', false, 'test', 'Final skills test', testVis(0), 'Not taken yet', '<button class="btn pri" data-go="5">Take the test</button>', true)}
+  ${sort !== null ? tile('t-drill', drOk, 'drill', 'Barrier drill', drillVis(sort), drOk ? 'Sharp ears' : 'Keep practicing', dv === null ? '<a href="#reflect" class="rlink">Re-rate confidence below</a>' : `<span class="cup ${dv > 0 ? 'up' : dv < 0 ? 'dn' : ''}">${dv > 0 ? '▲' : dv < 0 ? '▼' : '='} ${(dv >= 0 ? '+' : '') + dv.toFixed(1)}</span> confidence`) : tile('t-drill', false, 'drill', 'Barrier drill', drillVis(0), 'Not tried yet', '<button class="btn pri" data-go="3">Try the drill</button>', true)}
+  </div></div>`;
+  requestAnimationFrame(() => requestAnimationFrame(() => $$('#res .rr .v').forEach((v, i) => { v.style.transitionDelay = (.15 + i * .18) + 's'; v.style.strokeDashoffset = v.dataset.off; })));
   renderDeltas();
-}
-function finish() {
+}function finish() {
   $('#done').hidden = false;
   const ok = S.check !== null && S.check >= NEED;
-  $('#donemsg').textContent = ok ? 'Mastery reached and a commitment set. Your next call is the real test.' : 'You\'ve reached the end. Come back to the check any time to reach mastery.';
+  $('#donemsg').textContent = ok ? 'Mastery reached. Keep the pocket card handy: your next call is the real test.' : 'You\'ve reached the end. Come back to the check any time to reach mastery.';
   $('#done').scrollIntoView({behavior: RM ? 'auto' : 'smooth', block: 'center'});
   if (!RM) confetti();
 }
@@ -1649,10 +2157,10 @@ function confetti() {
 function doReset() {
   try { localStorage.removeItem(KEY); } catch (e) {}
   const lens = S.lens; S = fresh(); S.lens = lens; save();
-  $('#pre').innerHTML = scale('pre'); $('#post').innerHTML = scale('post'); $('#commit').value = ''; $('#savedmsg').textContent = '';
+  $('#pre').innerHTML = scale('pre'); $('#post').innerHTML = scale('post'); 
   $$('#chk input').forEach(x => x.checked = false); $$('#chips button').forEach(b => b.setAttribute('aria-pressed', 'false')); chipNote(); renderStars();
-  $$('#demo div').forEach(r => r.classList.remove('lit')); $('#demobtn').innerHTML = PHI + 'Play the model call'; resetCare();
-  sortState = {i: 0, res: []}; renderSort(); simIntro(); startQuiz(); $('#done').hidden = true; go(0);
+  $$('#demo div').forEach(r => r.classList.remove('lit')); $('#demobtn').innerHTML = PHI + 'Play the model call'; resetCare(); renderOwn(); renderMatch();
+  newSort(); renderSort(); simIntro(); startQuiz(); $('#done').hidden = true; go(0);
   toast('All answers cleared. Starting fresh.');
 }
 let lastFocus = null;
