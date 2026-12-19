@@ -95,7 +95,7 @@ main{max-width:1240px;margin:auto;padding:0 max(4vw,16px) 120px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 /* hero */
 .hero{margin-inline:calc(50% - 50vw);background:radial-gradient(90% 130% at 88% 0%,#1f3a52 0%,#11202e 55%,#0a1520 100%);color:#fff;position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgb(168 212 255/.06) 0 1px,transparent 1px 48px),repeating-linear-gradient(0deg,rgb(168 212 255/.06) 0 1px,transparent 1px 48px);mask:linear-gradient(90deg,transparent,#000 60%)}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgb(168 212 255/.07) 1px,transparent 1px) 0 0/48px 48px repeat,linear-gradient(180deg,rgb(168 212 255/.07) 1px,transparent 1px) 0 0/48px 48px repeat;mask:linear-gradient(90deg,transparent,#000 60%)}
 .hero-in{position:relative;max-width:1240px;margin:auto;padding:clamp(36px,6vw,80px) max(4vw,16px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
 .hero h1{font-size:clamp(40px,6.4vw,76px);font-weight:800;letter-spacing:-.035em;line-height:1}
 .hero .lead{color:#c3cdd8;margin-top:16px;font-size:19px}
@@ -590,7 +590,7 @@ h3{font-weight:600;letter-spacing:-.015em}
 @keyframes popin{from{opacity:0;transform:translateY(14px) scale(.94)}}
 /* section headers share the Welcome hero's navy grid */
 .head{position:relative;overflow:hidden;color:#fff;border-bottom:0;background:radial-gradient(90% 130% at 88% 0%,#1f3a52 0%,#11202e 55%,#0a1520 100%)}
-.head::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,rgb(168 212 255/.06) 0 1px,transparent 1px 48px),repeating-linear-gradient(0deg,rgb(168 212 255/.06) 0 1px,transparent 1px 48px);mask:linear-gradient(90deg,transparent,#000 60%);-webkit-mask:linear-gradient(90deg,transparent,#000 60%)}
+.head::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgb(168 212 255/.07) 1px,transparent 1px) 0 0/48px 48px repeat,linear-gradient(180deg,rgb(168 212 255/.07) 1px,transparent 1px) 0 0/48px 48px repeat;mask:linear-gradient(90deg,transparent,#000 60%);-webkit-mask:linear-gradient(90deg,transparent,#000 60%)}
 .head>*{position:relative}
 .head h2{color:#fff}
 .head .lead{color:#c3cdd8}
@@ -621,13 +621,13 @@ h3{font-weight:600;letter-spacing:-.015em}
 .log::-webkit-scrollbar-button{display:none;height:0}
 /* design system dialog */
 .dsbtn svg{flex:none}
-@media(max-width:1180px){.dsbtn .lt,.rst .lt{display:none}.dsbtn,.rst{padding:7px 11px}}
+@media(max-width:1280px){.dsbtn .lt,.rst .lt,.a11ybtn .lt{display:none}.dsbtn,.rst{padding:7px 11px}.a11ybtn{padding:6px}}
 #ds{width:min(900px,calc(100vw - 24px));max-height:calc(100dvh - 32px);padding:0;border:1px solid var(--line);border-radius:22px;background:var(--bg);color:var(--ink);box-shadow:0 40px 80px -30px rgb(10 20 35/.55);overflow:auto;overscroll-behavior:contain}
 #ds::backdrop{background:rgb(10 18 30/.5);backdrop-filter:blur(4px)}
 #ds[open]{animation:dsin .45s var(--spring)}
 @keyframes dsin{from{opacity:0;transform:translateY(18px) scale(.97)}}
 .dshd{position:relative;overflow:hidden;display:flex;gap:16px;justify-content:space-between;align-items:flex-start;padding:24px 26px 22px;color:#fff;background:radial-gradient(90% 130% at 88% 0%,#1f3a52 0%,#11202e 55%,#0a1520 100%)}
-.dshd::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,rgb(168 212 255/.07) 0 1px,transparent 1px 40px),repeating-linear-gradient(0deg,rgb(168 212 255/.07) 0 1px,transparent 1px 40px);mask:linear-gradient(90deg,transparent,#000 55%);-webkit-mask:linear-gradient(90deg,transparent,#000 55%)}
+.dshd::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgb(168 212 255/.08) 1px,transparent 1px) 0 0/40px 40px repeat,linear-gradient(180deg,rgb(168 212 255/.08) 1px,transparent 1px) 0 0/40px 40px repeat;mask:linear-gradient(90deg,transparent,#000 55%);-webkit-mask:linear-gradient(90deg,transparent,#000 55%)}
 .dshd>*{position:relative}
 .dskick{font:500 11.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#ff8aa5}
 .dshd h2{font-size:clamp(22px,3vw,30px);margin:6px 0 6px}
@@ -714,8 +714,8 @@ h3{font-weight:600;letter-spacing:-.015em}
 .rec .tgauge .meter i{--tc:var(--warn);position:relative;border-radius:0 2px 2px 0;background:linear-gradient(180deg,rgb(255 255 255/.35),transparent 45%,rgb(0 0 0/.12)),repeating-linear-gradient(-45deg,transparent 0 6px,rgb(255 255 255/.12) 6px 12px),var(--tc);box-shadow:inset -2px 0 0 rgb(0 0 0/.18);transition:width .9s var(--spring),background-color .5s}
 .tmk{position:absolute;top:-1px;width:0;height:0;transform:translateX(-50%);border:6px solid transparent;border-top:8px solid var(--ink);border-bottom:0;transition:left .9s var(--spring);z-index:2}
 .tmk::after{content:"";position:absolute;left:-.5px;top:0;width:1px;height:22px;background:var(--ink);opacity:.55}
-.tline{position:absolute;top:6px;bottom:-4px;width:0;border-left:1.5px dashed var(--redt);opacity:.55}
-.tline.sv{border-color:var(--ok)}
+.tthr{position:absolute;top:6px;bottom:-4px;width:0;border-left:1.5px dashed var(--redt);opacity:.55}
+.tthr.sv{border-color:var(--ok)}
 .tscale{position:relative;height:14px;margin-top:4px;font:500 9.5px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}
 .tscale span{position:absolute;top:0;white-space:nowrap}
 .tscale span:first-child{transform:translateX(-30%);color:var(--redt)}
@@ -964,18 +964,29 @@ h3{font-weight:600;letter-spacing:-.015em}
 @media(max-width:640px){.qhud{grid-template-columns:auto minmax(0,1fr);margin:-4px -4px 16px}.qscore{grid-column:1/-1;justify-content:space-between}.qgain{top:auto;bottom:100%;right:auto;left:50%}.qres{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.qstats{grid-template-columns:repeat(2,minmax(0,1fr))}}/* ===== apply: results panel (header style) + simplified layout ===== */
 #res.res{display:block}
 .rhero{position:relative;overflow:hidden;padding:clamp(20px,3vw,28px);border-radius:24px;color:#fff;background:radial-gradient(90% 130% at 88% 0%,#1f3a52 0%,#11202e 55%,#0a1520 100%)}
-.rhero::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,rgb(168 212 255/.06) 0 1px,transparent 1px 48px),repeating-linear-gradient(0deg,rgb(168 212 255/.06) 0 1px,transparent 1px 48px);mask:linear-gradient(90deg,transparent,#000 60%);-webkit-mask:linear-gradient(90deg,transparent,#000 60%)}
+.rhero::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgb(168 212 255/.07) 1px,transparent 1px) 0 0/48px 48px repeat,linear-gradient(180deg,rgb(168 212 255/.07) 1px,transparent 1px) 0 0/48px 48px repeat;mask:linear-gradient(90deg,transparent,#000 60%);-webkit-mask:linear-gradient(90deg,transparent,#000 60%)}
 .rhtop{position:relative;display:flex;align-items:center;gap:12px}
-.rhi{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--red);color:#fff}
+.rhi{position:relative;flex:none;display:grid;place-items:center;width:60px;height:60px;border-radius:17px;overflow:hidden;isolation:isolate;color:#fff;background:linear-gradient(160deg,#ff5a7c 0%,#e0234e 45%,#a8102f 100%);box-shadow:0 12px 26px -10px rgb(224 35 78/.75);animation:rhiin .6s var(--spring) .1s both}
+.rhi svg{position:relative;z-index:1;filter:drop-shadow(0 2px 2px rgb(90 0 20/.45))}
+.rhi::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(105deg,transparent 35%,rgb(255 255 255/.55) 50%,transparent 65%);background-size:300% 100%;background-position:130% 0;animation:segshine 1.2s ease-out .7s both,rhifade 0s linear 1.9s forwards}
+@keyframes rhifade{to{opacity:0}}
+.rhtop{gap:16px}
+.rhi .tstar{transform-box:fill-box;transform-origin:center;animation:sealin .5s var(--spring) .55s both}
+@keyframes rhiin{from{opacity:0;transform:scale(.6) rotate(-12deg)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.rhi,.rhi::after,.rhi .tstar{animation:none}}
 .rhtop h3{font-size:clamp(22px,2.6vw,28px);color:#fff}
 .rgrid{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
-.rt{--a:#a8d4ff;display:grid;grid-template-rows:auto 1fr auto auto;justify-items:center;text-align:center;gap:12px;padding:18px 16px 20px;border-radius:20px;background:rgb(10 21 32/.55);border:1px solid rgb(168 212 255/.14);border-top:3px solid var(--a);animation:rtin .6s var(--spring) both}
+.rt{--a:#a8d4ff;display:grid;grid-template-rows:auto 1fr auto auto;justify-items:center;text-align:center;gap:12px;padding:18px 16px 20px;position:relative;overflow:hidden;border-radius:20px;background:radial-gradient(120% 60% at 50% 0%,color-mix(in srgb,var(--a) 15%,transparent),transparent 72%),#132536;border:1px solid rgb(168 212 255/.13);box-shadow:inset 0 1px 0 rgb(255 255 255/.05);animation:rtin .6s var(--spring) both;transition:transform .3s var(--spring),border-color .3s,box-shadow .3s}
+.rt:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--a) 38%,transparent);box-shadow:inset 0 1px 0 rgb(255 255 255/.06),0 14px 30px -14px rgb(0 0 0/.7)}
+.rt.won{border-color:color-mix(in srgb,var(--a) 30%,transparent)}
 .rt.t-call{--a:#4ea3f5}.rt.t-test{--a:#e0234e}.rt.t-drill{--a:#c3d28a}
 .rt:nth-child(2){animation-delay:.12s}.rt:nth-child(3){animation-delay:.24s}
 @keyframes rtin{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 .rt.empty{opacity:.8}
 .rth{justify-self:stretch;display:flex;align-items:center;gap:8px}
-.rti{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:color-mix(in srgb,var(--a) 20%,transparent);color:var(--a)}
+.rti{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:color-mix(in srgb,var(--a) 16%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--a) 40%,transparent);color:var(--a)}
+.rth::after{content:"";margin-left:auto;width:7px;height:7px;border-radius:50%;background:var(--a);box-shadow:0 0 0 3px color-mix(in srgb,var(--a) 20%,transparent);opacity:.35}
+.rt.won .rth::after{opacity:1}
 .rk{font:600 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#c3cdd8}
 .rvis{display:grid;justify-items:center;align-content:center;gap:10px;min-height:128px;justify-self:stretch;container-type:inline-size}
 .t-test .rvis,.t-drill .rvis{--s:clamp(26px,calc((100cqi - 52px) / 7.4),38px)}
@@ -1190,6 +1201,18 @@ h3{font-weight:600;letter-spacing:-.015em}
 @keyframes hfloat{50%{transform:translateY(-6px)}}
 @media(max-width:720px){.hart{display:none}.head{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.001ms!important;scroll-behavior:auto!important}.ecg{stroke-dashoffset:0}}
+/* accessible mode: same as OS reduced motion, plus untimed check */
+html.a11y *,html.a11y *::before,html.a11y *::after{animation-duration:.001ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+html.a11y .ecg{stroke-dashoffset:0}
+html.a11y .caret::after{display:none}
+.a11ybtn{padding-left:6px}
+.a11ybtn .aic{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--surf);color:var(--ink)}
+.a11ybtn[aria-pressed=true]{border-color:var(--red);background:var(--redbg);color:var(--redt)}
+.a11ybtn[aria-pressed=true] .aic{background:var(--red);color:#fff}
+.utm,.quntimed{display:none}
+html.a11y .utm{display:inline}html.a11y .tmd,html.a11y .qtimer{display:none}
+html.a11y .quntimed{display:inline-flex}
+.quntimed{align-items:center;gap:6px;padding:8px 12px;border-radius:999px;background:rgb(255 255 255/.08);border:1px solid rgb(255 255 255/.18);font:600 12px var(--mono);color:#dfe6ee;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -1214,6 +1237,7 @@ h3{font-weight:600;letter-spacing:-.015em}
       <div><span class="b1">CARE</span> <span class="b2">ACADEMY</span><small>Patient Services · Module 4</small></div>
     </div>
     <nav class="steps" id="steps" aria-label="Module sections"></nav>
+    <button class="lensbtn a11ybtn" id="a11ybtn" aria-pressed="false" aria-label="Accessible mode" title="Accessible mode: removes timers and motion"><span class="aic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.6" r="1.7" fill="currentColor" stroke="none"/><path d="M5 8.4c2.3.7 4.6 1 7 1s4.7-.3 7-1M12 9.4v4.4M9.2 20.5l2.8-6.7 2.8 6.7"/></svg></span><span class="lt" aria-hidden="true">Accessible</span></button>
     <button class="lensbtn" id="lensbtn" aria-pressed="false" aria-label="Designer lens" title="Show the instructional design rationale"><span class="sw"></span><span class="lt" aria-hidden="true">Designer lens</span></button>
     <button class="lensbtn dsbtn" id="dsbtn" aria-haspopup="dialog" aria-label="Design system" title="Peek at the shared design system"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><circle cx="17.25" cy="6.75" r="3.75"/><path d="M6.75 13.5 10.5 21H3z"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="3.75" fill="var(--red)" stroke="var(--red)"/></svg><span class="lt" aria-hidden="true">Design system</span></button>
     <button class="lensbtn rst" id="restart" aria-label="Restart module and clear answers" title="Restart and clear all answers"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg><span class="lt" aria-hidden="true">Restart</span></button>
@@ -1273,7 +1297,7 @@ h3{font-weight:600;letter-spacing:-.015em}
       <p><b>Analyze.</b> Business problem: new prescriptions abandoned before the first fill. Performance gap: specialists solve the question asked but miss the barrier underneath (cost, prior authorization, worry), and close without a follow-up. Audience: adult contact-centre staff, mixed tenure, learning between calls.</p>
       <div class="tbl" style="margin-top:12px"><table class="stack"><thead><tr><th>Phase</th><th>What this module does</th></tr></thead><tbody>
         <tr><td>Design</td><td>Action-mapped objectives; one realistic call carries privacy, prior authorization, affordability, scope of practice, and follow-up. Branching with consequences rather than right/wrong slides.</td></tr>
-        <tr><td>Develop</td><td>Single responsive web module; motion supports focus (meters, typing, reveals) and switches off for reduced-motion users.</td></tr>
+        <tr><td>Develop</td><td>Single responsive web module; motion supports focus (meters, typing, reveals) and switches off for reduced-motion users or in Accessible mode, which also removes the check timer without penalizing the score.</td></tr>
         <tr><td>Implement</td><td>15-minute self-paced block in onboarding or a team huddle; replayable as refresher practice.</td></tr>
         <tr><td>Evaluate</td><td>Kirkpatrick L1 usefulness rating, L2 timed scenario check, 5 of 7 to pass, L3 QA listens for the four C.A.R.E. moments on two live calls in 30 days, L4 first-fill rate, abandonment, and CSAT for trained vs untrained cohorts.</td></tr>
       </tbody></table></div>
@@ -1337,7 +1361,7 @@ h3{font-weight:600;letter-spacing:-.015em}
       <div class="act" id="act"></div>
     </div>
     <aside class="rec" aria-label="Patient record"><span class="stamp" aria-hidden="true">Confidential</span><div class="fhd"><b>Patient Services · Intake</b><span>PS-104</span></div>
-      <div class="trust" id="trust"><div class="mrow"><h3>Patient trust</h3><span class="tstate" id="tstate">Uneasy</span><b id="trustv">40</b><small class="t100">/100</small></div><div class="tgauge"><span class="tmk" id="tmk" aria-hidden="true"></span><div class="meter" role="meter" aria-label="Patient trust" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40" id="tmeter"><i id="trustm"></i></div><span class="tline" style="left:12%" aria-hidden="true"></span><span class="tline sv" style="left:70%" aria-hidden="true"></span></div><div class="tscale" aria-hidden="true"><span style="left:12%">Hang-up</span><span style="left:41%">Uneasy</span><span class="sv" style="left:70%">Trusting</span></div></div>
+      <div class="trust" id="trust"><div class="mrow"><h3>Patient trust</h3><span class="tstate" id="tstate">Uneasy</span><b id="trustv">40</b><small class="t100">/100</small></div><div class="tgauge"><span class="tmk" id="tmk" aria-hidden="true"></span><div class="meter" role="meter" aria-label="Patient trust" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40" id="tmeter"><i id="trustm"></i></div><span class="tthr" style="left:12%" aria-hidden="true"></span><span class="tthr sv" style="left:70%" aria-hidden="true"></span></div><div class="tscale" aria-hidden="true"><span style="left:12%">Hang-up</span><span style="left:41%">Uneasy</span><span class="sv" style="left:70%">Trusting</span></div></div>
       <div><h3>Compliance flags <span>2 or more = call fails</span></h3><div class="flags" id="flags" style="margin-top:10px"><i><svg viewBox="0 0 28 26" aria-hidden="true"><path class="tb" d="M14 2.2 26.3 23.6H1.7z"/><path class="tx" d="M14 9.5v6.3"/><circle class="td" cx="14" cy="19.6" r="1.5"/></svg></i><i><svg viewBox="0 0 28 26" aria-hidden="true"><path class="tb" d="M14 2.2 26.3 23.6H1.7z"/><path class="tx" d="M14 9.5v6.3"/><circle class="td" cx="14" cy="19.6" r="1.5"/></svg></i><span class="mut" id="flagt">None</span></div></div>
       <div><h3>Record <span>Sample data</span></h3><dl class="fields" id="fields" style="margin:10px 0 0"></dl></div>
       <div><h3>C.A.R.E. checklist</h3><ul class="cl" id="cl" style="margin-top:10px"></ul></div>
@@ -1350,7 +1374,7 @@ h3{font-weight:600;letter-spacing:-.015em}
 
 <!-- CHECK -->
 <section class="view" id="v-check" aria-labelledby="h-check">
-  <div class="head"><span class="kick rise"><i>5</i>Check</span><h2 id="h-check" tabindex="-1" class="rise" style="--i:1">Seven calls, seven decisions</h2><p class="lead rise" style="--i:2">Seven new calls, <b>60 seconds each</b>. Earn <b>100 pts</b> per correct call, up to <b>+50</b> for speed and <b>+25</b> per streak. Get <b>5 of 7</b> to move on. The clock starts now.</p></div>
+  <div class="head"><span class="kick rise"><i>5</i>Check</span><h2 id="h-check" tabindex="-1" class="rise" style="--i:1">Seven calls, seven decisions</h2><p class="lead rise" style="--i:2"><span class="tmd">Seven new calls, <b>60 seconds each</b>. Earn <b>100 pts</b> per correct call, up to <b>+50</b> for speed and <b>+25</b> per streak. Get <b>5 of 7</b> to move on. The clock starts now.</span><span class="utm">Seven new calls, <b>no timer</b>: take the time you need. Earn <b>100 pts</b> per correct call, the full <b>+50</b> speed bonus, and <b>+25</b> per streak. Get <b>5 of 7</b> to move on.</span></p></div>
   <div class="q card rise" style="--i:4" id="quiz"></div>
   <aside class="lens"><h4>Designer lens</h4><div class="chips"><span class="chip">Gagné 8: assess performance</span><span class="chip">Kirkpatrick L2</span><span class="chip">Bloom: apply</span><span class="chip">Mastery 5 of 7</span></div><p>Every item is a new situation, so learners transfer the skill rather than recall the simulation. Distractors are the most common real mistakes. Rationale is shown for every answer, so the check keeps teaching.</p></aside>
 </section>
@@ -1429,7 +1453,11 @@ h3{font-weight:600;letter-spacing:-.015em}
 </dialog>
 <script>
 {
-const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const OSRM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const AKEY = 'firstfill.a11y';
+let A11Y = false; try { A11Y = localStorage.getItem(AKEY) === '1'; } catch (e) {}
+let RM = OSRM || A11Y;
+document.documentElement.classList.toggle('a11y', A11Y);
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const sleep = ms => new Promise(r => setTimeout(r, RM ? 0 : ms));
@@ -1446,7 +1474,7 @@ function speak(el, text, cps = 120, alive = () => true, onStep) {
   return new Promise(res => {
     const t0 = performance.now();
     const f = now => {
-      if (!alive() || !tx.isConnected) { tx.textContent = text; tx.classList.remove('caret'); return res(false); }
+      if (RM || !alive() || !tx.isConnected) { if (RM && alive() && tx.isConnected) { tx.textContent = text; tx.classList.remove('caret'); if (onStep) onStep(); return res(true); } tx.textContent = text; tx.classList.remove('caret'); return res(false); }
       const n = Math.min(text.length, Math.floor((now - t0) / 1000 * cps));
       tx.textContent = text.slice(0, n); if (onStep) onStep();
       if (n < text.length) requestAnimationFrame(f); else { tx.classList.remove('caret'); res(true); }
@@ -1670,7 +1698,7 @@ $('#lensbtn').onclick = () => { setLens(!S.lens); toast(S.lens ? 'Designer lens 
   }
   $('#bottles').innerHTML = g;
   const vf = $('#vfill'), refill = () => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (RM) return;
     const wg = vf.querySelector('.wobg'); wg.classList.remove('wob'); void wg.getBBox(); wg.classList.add('wob');
     vf.querySelectorAll('.pd').forEach(p => p.getAnimations().forEach(a => { a.cancel(); a.currentTime = 950; a.play(); }));
   };
@@ -1811,8 +1839,8 @@ $('#carepanel').addEventListener('click', e => {
 function resetCare() { careSeen = new Set([0]); careAns = {}; careSel = -1; pickCare(0); }
 $('#care').onclick = e => { const b = e.target.closest('button'); if (b) pickCare(+b.dataset.k); };
 $('#care').onkeydown = e => { const d = {ArrowRight:1, ArrowDown:1, ArrowLeft:-1, ArrowUp:-1}[e.key]; if (d) { e.preventDefault(); pickCare((careSel + d + 4) % 4, true); } };
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  $('#care').addEventListener('pointermove', e => { const b = e.target.closest('.cc'); if (!b || e.pointerType !== 'mouse') return; const r = b.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height; b.style.setProperty('--rx', ((.5 - y) * 10).toFixed(2) + 'deg'); b.style.setProperty('--ry', ((x - .5) * 12).toFixed(2) + 'deg'); b.style.setProperty('--mx', (x * 100).toFixed(1) + '%'); b.style.setProperty('--my', (y * 100).toFixed(1) + '%'); });
+{
+  $('#care').addEventListener('pointermove', e => { const b = e.target.closest('.cc'); if (RM || !b || e.pointerType !== 'mouse') return; const r = b.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height; b.style.setProperty('--rx', ((.5 - y) * 10).toFixed(2) + 'deg'); b.style.setProperty('--ry', ((x - .5) * 12).toFixed(2) + 'deg'); b.style.setProperty('--mx', (x * 100).toFixed(1) + '%'); b.style.setProperty('--my', (y * 100).toFixed(1) + '%'); });
   $('#care').addEventListener('pointerout', e => { const b = e.target.closest('.cc'); if (b && !b.contains(e.relatedTarget)) { b.style.removeProperty('--rx'); b.style.removeProperty('--ry'); } });
 }
 carePanel();
@@ -1860,7 +1888,7 @@ function dragTo(card, targetSel, onDrop) {
       const dx = ev.clientX - sx, dy = ev.clientY - sy;
       if (!moved && Math.hypot(dx, dy) < 6) return;
       if (!moved) { moved = true; card.classList.add('dragging'); document.body.classList.add('is-dragging'); }
-      card.style.transform = `translate(${dx}px,${dy}px) rotate(${Math.max(-6, Math.min(6, dx / 30))}deg) scale(1.03)`;
+      card.style.transform = `translate(${dx}px,${dy}px) rotate(${RM ? 0 : Math.max(-6, Math.min(6, dx / 30))}deg) scale(${RM ? 1 : 1.03})`;
       const t = document.elementsFromPoint(ev.clientX, ev.clientY).map(n => n.closest(targetSel)).find(Boolean) || null;
       if (t !== over) { over?.classList.remove('over'); over = t; over?.classList.add('over'); }
     };
@@ -2021,7 +2049,7 @@ async function say(lines, tok) {
 }
 function startTimer() {
   clearInterval(tick); sim.t0 = Date.now();
-  tick = setInterval(() => { const s = Math.floor((Date.now() - sim.t0) / 1000); $('#timer').textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }, 500);
+  tick = setInterval(() => { if (A11Y) { $('#timer').textContent = 'Untimed'; return; } const s = Math.floor((Date.now() - sim.t0) / 1000); $('#timer').textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }, 500);
 }
 /* decision progress strip: one segment per decision, coloured by move quality */
 function cprog(cur, just) {
@@ -2036,7 +2064,7 @@ function cprog(cur, just) {
 }
 function simIntro() {
   simTok++; clearInterval(tick); sim = newSim(); renderRec.prev = null; cprog(-1);
-  $('#log').innerHTML = ''; $('#ending').innerHTML = ''; $('#timer').textContent = '00:00';
+  $('#log').innerHTML = ''; $('#ending').innerHTML = ''; $('#timer').textContent = A11Y ? 'Untimed' : '00:00';
   $('#call').classList.remove('live'); $('#callst').textContent = 'Incoming call · Patient line';
   renderRec();
   addMsg('s', 'Rosa is calling about a new prescription. Answer when you\'re ready.', false);
@@ -2213,7 +2241,7 @@ let qs, qtick;
 const CLK = SVG('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/>', 16), FLM = SVG('<path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-4 2.5-5 .3 1.6 1 2.6 2 3 .5-3-1-5.5.5-8z"/>', 16);
 function startQuiz() { clearInterval(qtick); qs = {i: 0, right: 0, pts: 0, streak: 0, best: 0, log: [], order: QS.map(q => shuffle(q.o.map((_, k) => k)))}; renderQ(); }
 function qhud() {
-  return `<div class="qhud"><div class="qtimer" id="qtimer" style="--p:1"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" class="trk"/><circle cx="24" cy="24" r="20" class="val"/></svg><b id="qsec">${QT}</b></div>
+  return `<div class="qhud"><div class="qtimer" id="qtimer" style="--p:1"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" class="trk"/><circle cx="24" cy="24" r="20" class="val"/></svg><b id="qsec">${QT}</b></div><span class="quntimed">${SVG('<circle cx="12" cy="13" r="8"/><path d="M12 9v4M9.5 2.5h5M4 4l16 16"/>', 14)}Untimed</span>
   <div class="qmid"><div class="qsteps" aria-hidden="true">${QS.map((_, k) => { const l = qs.log[k]; return `<i class="${l ? (l.ok ? 'ok' : l.to ? 'to' : 'no') : k === qs.i ? 'cur' : ''}"></i>`; }).join('')}</div><span class="mut small">Call ${Math.min(qs.i + 1, QS.length)} of ${QS.length}</span></div>
   <div class="qscore"><span class="qstreak${qs.streak > 1 ? ' on' : ''}" id="qstreak">${FLM}<b>${qs.streak}</b></span><span class="qpts"><b id="qpts">${qs.pts}</b> pts</span><span class="qgain" id="qgain" aria-hidden="true"></span></div></div>`;
 }
@@ -2224,7 +2252,7 @@ function renderQ() {
   el.innerHTML = `${qhud()}<div class="qbody"><h3 class="qq" tabindex="-1" id="qh">${esc(q.q)}</h3><div class="qopts">${ord.map((k, n) => `<button data-k="${k}"><b>${'ABCD'[n]}</b><span>${esc(q.o[k][0])}</span></button>`).join('')}</div><div id="qfb" aria-live="polite"></div></div>`;
   let left = QT * 10; const T = $('#qtimer'), sec = $('#qsec');
   qtick = setInterval(() => {
-    if (document.hidden || !$('#v-check').offsetParent) return;
+    if (A11Y || document.hidden || !$('#v-check').offsetParent) return;
     left--; T.style.setProperty('--p', left / (QT * 10)); sec.textContent = Math.ceil(left / 10);
     T.classList.toggle('warn', left <= 150); T.classList.toggle('crit', left <= 50);
     if (left <= 0) { clearInterval(qtick); answer(null); }
@@ -2234,9 +2262,9 @@ function renderQ() {
     const k = b ? +b.dataset.k : -1, o = b ? q.o[k] : null, best = q.o.find(x => x[1]), ok = !!(o && o[1]), used = QT - left / 10;
     $$('.qopts button', el).forEach(x => { x.disabled = true; if (q.o[+x.dataset.k][1]) x.classList.add('good'); });
     let gain = 0;
-    if (ok) { qs.right++; qs.streak++; qs.best = Math.max(qs.best, qs.streak); const sp = Math.round(50 * left / (QT * 10)), st = (qs.streak - 1) * 25; gain = 100 + sp + st; qs.pts += gain; }
+    if (ok) { qs.right++; qs.streak++; qs.best = Math.max(qs.best, qs.streak); const sp = A11Y ? 50 : Math.round(50 * left / (QT * 10)), st = (qs.streak - 1) * 25; gain = 100 + sp + st; qs.pts += gain; }
     else { qs.streak = 0; if (b) b.classList.add('bad'); }
-    qs.log[qs.i] = {ok, to: !b, t: used};
+    qs.log[qs.i] = {ok, to: !b, t: used, u: A11Y};
     T.classList.add('stop'); $('#qpts').textContent = qs.pts;
     const sk = $('#qstreak'); $('b', sk).textContent = qs.streak; sk.classList.toggle('on', qs.streak > 1);
     const g = $('#qgain'); g.textContent = ok ? `+${gain}` : !b ? 'Time!' : 'Miss'; g.className = 'qgain go' + (ok ? '' : ' miss');
@@ -2257,8 +2285,8 @@ function quizResults() {
   const C = 2 * Math.PI * 62;
   el.innerHTML = `<div class="qres ${pass ? 'pass' : 'fail'}"><div class="ring"><svg viewBox="0 0 150 150"><circle class="tr" cx="75" cy="75" r="62"/><circle class="vl" cx="75" cy="75" r="62" stroke="${pass ? 'var(--ok)' : 'var(--red)'}" stroke-dasharray="${C}" stroke-dashoffset="${C}"/></svg><b>${n}/${QS.length}</b></div>
   <div><span class="qrank">${SVG('<path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/>', 14)}${rank[0]}</span>${pb ? '<span class="qpb">New personal best</span>' : ''}<h3 id="qh" tabindex="-1">${pass ? 'Mastery reached' : 'Not quite yet'}</h3><p class="mut">${rank[1]}</p></div></div>
-  <div class="qstats"><div><b class="cnt" data-to="${qs.pts}">0</b><span>points</span></div><div><b>${pct}%</b><span>accuracy</span></div><div><b>${avg}s</b><span>avg per call</span></div><div><b>${qs.best}</b><span>best streak</span></div></div>
-  <ol class="qlog">${qs.log.map((l, k) => `<li class="${l.ok ? 'ok' : l.to ? 'to' : 'no'}" style="--d:${k * .07}s"><i>${l.ok ? '✓' : l.to ? '⏱' : '✕'}</i><span>Call ${k + 1}</span><em>${Math.round(l.t)}s</em></li>`).join('')}</ol>
+  <div class="qstats"><div><b class="cnt" data-to="${qs.pts}">0</b><span>points</span></div><div><b>${pct}%</b><span>accuracy</span></div>${qs.log.some(l => l.u) ? '<div><b>Untimed</b><span>no clock</span></div>' : `<div><b>${avg}s</b><span>avg per call</span></div>`}<div><b>${qs.best}</b><span>best streak</span></div></div>
+  <ol class="qlog">${qs.log.map((l, k) => `<li class="${l.ok ? 'ok' : l.to ? 'to' : 'no'}" style="--d:${k * .07}s"><i>${l.ok ? '✓' : l.to ? '⏱' : '✕'}</i><span>Call ${k + 1}</span><em>${l.u ? '–' : Math.round(l.t) + 's'}</em></li>`).join('')}</ol>
   <div class="row" style="margin-top:18px"><button class="btn" id="qagain">${pass ? 'Beat my score' : 'Try again'}</button>${pass ? '<button class="btn pri" data-go="6">Apply it tomorrow</button>' : '<button class="btn pri" data-go="2">Review C.A.R.E.</button>'}</div>`;
   requestAnimationFrame(() => requestAnimationFrame(() => { const v = $('.vl', el); if (v) v.style.strokeDashoffset = C * (1 - n / QS.length); }));
   const cn = $('.cnt', el), to = qs.pts, t0 = performance.now();
@@ -2314,7 +2342,7 @@ function renderApply() {
   const callStats = () => `<span class="rstats"><span><b>${sm.score}<small>/12</small></b>strong moves</span><span><b>${sm.trust}</b>trust</span><span><b>${sm.flags}</b>flag${sm.flags === 1 ? '' : 's'}</span></span>`;
   const testVis = n => `<div class="rseg" aria-hidden="true">${QS.map((_, i) => `<i class="${i < n ? 'on' : ''}${i === NEED - 1 ? ' pass' : ''}" style="--d:${.2 + i * .08}s"><svg viewBox="0 0 26 30"><path class="shp" d="M13 1.5 24 5.5v8.5c0 7-4.6 12.4-11 14.5C6.6 26.4 2 21 2 14V5.5z"/>${i < n ? '<path class="shk" d="m8.5 14.5 3 3 6-6.5"/>' : ''}</svg></i>`).join('')}<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="shg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a7c"/><stop offset="1" stop-color="#b8143a"/></linearGradient></defs></svg></div><div class="rbig"><b>${n}</b><small>/${QS.length}</small></div><span class="rcap"><span class="pflag"></span>${NEED} needed to pass</span>`;
   const drillVis = n => `<div class="rbar" aria-hidden="true">${CATS.map((c, i) => `<span class="${(S.sortCats ? S.sortCats.includes(i) : i < n) ? 'on' : ''}" style="--d:${.25 + i * .1}s">${SVG(CATI[i], 18)}</span>`).join('')}</div><div class="rbig"><b>${n}</b><small>/5</small></div><span class="rcap">barriers spotted</span>`;
-  $('#res').innerHTML = `<div class="rhero"><div class="rhtop"><span class="rhi">${SVG('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>', 22)}</span><h3>Your results</h3></div>
+  $('#res').innerHTML = `<div class="rhero"><div class="rhtop"><span class="rhi" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h10v6a5 5 0 0 1-10 0z" fill="rgb(255 255 255/.16)"/><path d="M17 5.5h2.3c.7 0 1.2.5 1.2 1.2 0 2.4-1.8 4-4 4.3M7 5.5H4.7c-.7 0-1.2.5-1.2 1.2 0 2.4 1.8 4 4 4.3M12 14.5V18M8 21h8M9.5 21l.5-3h4l.5 3"/><path class="tstar" d="m12 5.6.95 1.95 2.15.3-1.55 1.5.37 2.13L12 10.47l-1.92 1.01.37-2.13-1.55-1.5 2.15-.3z" fill="#fff" stroke="none"/></svg></span><h3>Your results</h3></div>
   <div class="rgrid">
   ${sm ? tile('t-call', simOk, 'call', 'Live call', callVis(), '', callStats()) : tile('t-call', false, 'call', 'Live call', rring(0, simCol, '–'), 'Not played yet', '<button class="btn pri" data-go="4">Play the call</button>', true)}
   ${ck !== null ? tile('t-test', ckOk, 'test', 'Final skills test', testVis(ck), ck === QS.length ? 'Gold' : ckOk ? 'Certified' : 'Not yet', S.checkPts ? `Best run <b>${S.checkPts.toLocaleString()}</b> pts` : 'Mastery reached') : tile('t-test', false, 'test', 'Final skills test', testVis(0), 'Not taken yet', '<button class="btn pri" data-go="5">Take the test</button>', true)}
@@ -2375,6 +2403,18 @@ function doReset() {
 let lastFocus = null;
 function openModal() { lastFocus = document.activeElement; $('#modal').hidden = false; $('#mok').focus(); }
 function closeModal() { $('#modal').hidden = true; if (lastFocus && lastFocus.focus) lastFocus.focus(); }
+function setA11y(on, announce) {
+  A11Y = on; RM = OSRM || on;
+  document.documentElement.classList.toggle('a11y', on);
+  const b = $('#a11ybtn'); b.setAttribute('aria-pressed', String(on));
+  b.title = on ? 'Accessible mode is on: no timers or motion' : 'Accessible mode: removes timers and motion';
+  try { localStorage.setItem(AKEY, on ? '1' : '0'); } catch (e) {}
+  const tm = $('#timer'); if (on) tm.textContent = 'Untimed'; else if (tm.textContent === 'Untimed') tm.textContent = '00:00';
+  if (on) { $$('canvas.cfx,.qfx').forEach(n => n.remove()); }
+  if (announce) toast(on ? 'Accessible mode on. Timers and motion are off.' : 'Accessible mode off. Timers and motion are back on.');
+}
+setA11y(A11Y);
+$('#a11ybtn').onclick = () => setA11y(!A11Y, true);
 $('#restart').onclick = openModal;
 $('#reset').onclick = openModal;
 $('#mcancel').onclick = closeModal;
