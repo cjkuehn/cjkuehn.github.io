@@ -33,7 +33,7 @@ button{cursor:pointer}
 .small{font-size:13px}
 /* header */
 .top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.top-in{display:flex;align-items:center;gap:14px;max-width:1240px;margin:auto;padding:10px max(4vw,16px)}
+.top-in{container:topbar/inline-size;display:flex;align-items:center;gap:14px;max-width:1240px;margin:auto;padding:10px max(4vw,16px)}
 .brand{display:flex;align-items:center;gap:11px;font:16px/1 var(--disp);letter-spacing:.09em;white-space:nowrap}
 .brand .b1{font-weight:800}
 .brand .b2{font-weight:300}
@@ -621,7 +621,10 @@ h3{font-weight:600;letter-spacing:-.015em}
 .log::-webkit-scrollbar-button{display:none;height:0}
 /* design system dialog */
 .dsbtn svg{flex:none}
-@media(max-width:1280px){.dsbtn .lt,.rst .lt,.a11ybtn .lt{display:none}.dsbtn,.rst{padding:7px 11px}.a11ybtn{padding:6px}}
+/* header labels collapse by the header's own width (it is capped at 1240px), not the screen width */
+@container topbar (max-width:1110px){.dsbtn .lt,.rst .lt,.a11ybtn .lt{display:none}.dsbtn,.rst{padding:7px 11px}.a11ybtn{padding:6px}}
+@container topbar (max-width:900px){.lensbtn .lt{display:none}.lensbtn{padding:7px 9px}.brand small{display:none}}
+@container topbar (max-width:760px){.steps .cur span{display:none}.steps .cur{padding:0 3px}.steps button{padding:0 2px}.steps{gap:1px}}
 #ds{width:min(900px,calc(100vw - 24px));max-height:calc(100dvh - 32px);padding:0;border:1px solid var(--line);border-radius:22px;background:var(--bg);color:var(--ink);box-shadow:0 40px 80px -30px rgb(10 20 35/.55);overflow:auto;overscroll-behavior:contain}
 #ds::backdrop{background:rgb(10 18 30/.5);backdrop-filter:blur(4px)}
 #ds[open]{animation:dsin .45s var(--spring)}
@@ -646,7 +649,7 @@ h3{font-weight:600;letter-spacing:-.015em}
 .sw2 b{font:600 12px var(--mono);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sw2 small{font-size:11.5px;color:var(--mut);line-height:1.2}
 .sw2 em{font:500 10.5px var(--mono);font-style:normal;color:var(--mut);text-transform:uppercase}
-.tl{display:block;font:500 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
+.dstl{display:block;font:500 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
 .dsty{padding:8px 0;border-bottom:1px dashed var(--line)}.dsty:last-child{border:0;padding-bottom:0}.dsty:first-of-type{padding-top:0}
 .dsty>:last-child{display:block}
 .dsrad{display:flex;gap:8px;margin-bottom:12px}
@@ -798,11 +801,12 @@ h3{font-weight:600;letter-spacing:-.015em}
 .ocard:active{transform:scale(.98)}
 .ocard.pop{animation:chippop .4s var(--spring)}
 .oi{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:light-dark(#fff,rgb(255 255 255/.06));color:var(--redt);box-shadow:0 6px 14px -8px rgb(60 60 20/.35);transition:background .2s,color .2s,transform .35s var(--spring)}
+.ocard .oi{color:light-dark(#5b6a22,#c3d28a)}
 .ocard:hover .oi,.ocard[aria-expanded=true] .oi{background:var(--red);color:#fff}
 .ocard:hover .oi{transform:rotate(-8deg) scale(1.08)}
 .ot{display:grid;min-width:0}
-.ot b{font-weight:600;line-height:1.3}
-.oq{font-size:14px;font-style:italic;color:var(--mut);margin-top:2px}
+.ot b{font-weight:600;line-height:1.3;color:light-dark(#5b6a22,#c3d28a)}
+.oq{font-size:14px;font-style:italic;color:light-dark(#3a4216,#e4ebc9);margin-top:2px}
 .omv{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--ease)}
 .omv>span{overflow:hidden;font-size:14.5px;line-height:1.45}
 .omv em{display:block;margin-top:9px;padding-top:8px;border-top:1px dashed color-mix(in srgb,var(--ink) 18%,transparent);font:600 10.5px var(--mono);font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:var(--redt)}
@@ -845,7 +849,18 @@ h3{font-weight:600;letter-spacing:-.015em}
 @keyframes qfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 .cats.chipsd .good{background:var(--okfill);border-color:var(--okfill);color:#fff}.cats.chipsd .good svg{color:#fff}
 .cats.chipsd .bad{background:var(--redbg);border-color:var(--red);color:var(--redt)}
-@media(max-width:620px){.cats.chipsd{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.cats.chipsd button{flex:0 1 auto;min-width:0;padding:6px 14px;font-size:14px;white-space:nowrap}}
+/* answer tray: draggable tokens read as "pick me up", apart from the page's cards */
+.cats.chipsd{position:relative;padding:14px;gap:10px;border-radius:22px;background:color-mix(in srgb,var(--red) 5%,var(--bg));border:1.5px dashed color-mix(in srgb,var(--red) 34%,transparent)}
+.cats.chipsd button{min-height:50px;padding:6px 12px;gap:7px;background:var(--card);color:var(--ink);border:1.5px solid color-mix(in srgb,var(--red) 30%,var(--line));box-shadow:inset 0 -2px 0 color-mix(in srgb,var(--red) 10%,transparent),0 2px 3px rgb(20 30 50/.08),0 10px 20px -10px rgb(224 35 78/.45)}
+
+.cats.chipsd button.drag:hover,.cats.chipsd button.drag:active{background:var(--red);border-color:var(--red);color:#fff;box-shadow:inset 0 1px 0 rgb(255 255 255/.2),0 4px 6px rgb(20 30 50/.1),0 16px 26px -12px rgb(224 35 78/.6)}
+.cats.chipsd button.drag:hover svg,.cats.chipsd button.drag:active svg,.cats.chipsd button.dragging svg{color:#fff}
+
+.cats.chipsd button.drag:focus-visible{outline:3px solid color-mix(in srgb,var(--red) 45%,transparent);outline-offset:2px}
+.cats.chipsd button.dragging{background:var(--red);color:#fff;border-color:var(--red);box-shadow:0 24px 40px -14px rgb(224 35 78/.5),0 6px 12px rgb(20 30 50/.12)}
+.cats.chipsd .good,.cats.chipsd .bad{box-shadow:none}
+.cats.chipsd button:disabled:not(.good):not(.bad){opacity:.6;box-shadow:none}
+@media(max-width:620px){.cats.chipsd{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:10px}.cats.chipsd button{flex:0 1 auto;min-width:0;padding:6px 14px;font-size:14px;white-space:nowrap}}
 /* round 1: slot + next button row, drop impact */
 #sort .quote{position:relative}
 #sort .quote .q{justify-self:stretch;width:100%;text-align:left}
@@ -1081,7 +1096,7 @@ h3{font-weight:600;letter-spacing:-.015em}
 .mtc{white-space:nowrap;color:var(--ink);font-weight:600}.mgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:10px 12px;margin-top:16px;align-items:stretch}
 .mcol{display:contents}
 .mb{grid-column:1}.mm{grid-column:2}
-.mi{position:relative;display:flex;align-items:center;gap:14px;width:100%;min-height:76px;text-align:left;padding:12px 14px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:inherit;font:inherit;font-size:14.5px;line-height:1.4;cursor:pointer;box-shadow:0 6px 16px -12px rgb(20 30 50/.35);transition:transform .25s var(--spring),box-shadow .25s,border-color .2s,background .2s}
+.mi{position:relative;display:flex;align-items:center;gap:14px;width:100%;min-height:76px;text-align:left;padding:12px 14px;border-radius:16px;border:1px solid var(--line);background:light-dark(var(--card),color-mix(in srgb,var(--red) 3.5%,color-mix(in srgb,var(--ink) 4.5%,var(--card))));color:inherit;font:inherit;font-size:14.5px;line-height:1.4;cursor:pointer;box-shadow:0 2px 4px light-dark(rgb(20 30 50/.08),rgb(0 0 0/.35)),0 12px 24px -10px light-dark(rgb(20 30 50/.38),rgb(0 0 0/.75));transition:transform .25s var(--spring),box-shadow .25s,border-color .2s,background .2s}
 .mi:hover:not(:disabled){transform:translateY(-3px);box-shadow:var(--lift);border-color:color-mix(in srgb,var(--red) 50%,var(--line))}
 .mi:active:not(:disabled){transform:scale(.97)}
 .mb .oi{flex:none;width:52px;height:52px;border-radius:14px;transition:background .2s,color .2s,transform .35s var(--spring)}
@@ -1187,7 +1202,7 @@ h3{font-weight:600;letter-spacing:-.015em}
 #pre .rate+.rate{margin-top:18px}
 /* barrier picker: stacked, olive-toned to match the lime card */
 .card.tl{--olv:light-dark(#5b6a22,#c3d28a);--olvl:light-dark(#dbe5b3,#3a4228)}
-#chips.stackc{flex-direction:column;align-items:flex-start;flex-wrap:nowrap}
+#chips.stackc{flex-direction:column;align-items:flex-start;flex-wrap:nowrap}#chips button{gap:10px}#chips button svg{width:20px;height:20px}
 #chips button{background:light-dark(#fbfdf2,#22271b);border-color:var(--olvl);color:light-dark(#3a4216,#e4ebc9)}
 #chips button svg{color:var(--olv)}
 #chips button:hover{border-color:var(--olv);box-shadow:0 6px 16px -8px rgb(70 85 20/.45)}
@@ -1428,11 +1443,11 @@ html.a11y .quntimed{display:inline-flex}
     <button class="dsx" id="dsx" aria-label="Close design system"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>
   <div class="dsbody">
-    <section class="dss dscol"><h3><i>01</i>Color tokens</h3><div class="sws" id="dssw"></div><div class="dsramp"><span class="tl">Status ramp · reused for trust, results and feedback</span><i></i><span class="rl"><b style="color:var(--redt)">Risky</b><b style="color:var(--warn)">Partial</b><b style="color:var(--ok)">Strong</b></span></div></section>
+    <section class="dss dscol"><h3><i>01</i>Color tokens</h3><div class="sws" id="dssw"></div><div class="dsramp"><span class="dstl">Status ramp · reused for trust, results and feedback</span><i></i><span class="rl"><b style="color:var(--redt)">Risky</b><b style="color:var(--warn)">Partial</b><b style="color:var(--ok)">Strong</b></span></div></section>
     <section class="dss"><h3><i>02</i>Type</h3>
-      <div class="dsty"><span class="tl">--disp · Space Grotesk</span><b style="font:700 26px/1.1 var(--disp);letter-spacing:-.035em">Spot the barrier fast</b></div>
-      <div class="dsty"><span class="tl">--txt · IBM Plex Sans</span><span style="font:400 15px/1.5 var(--txt)">Plain words patients can act on.</span></div>
-      <div class="dsty"><span class="tl">--mono · IBM Plex Mono</span><span style="font:500 13px var(--mono);letter-spacing:.06em;text-transform:uppercase">Trust 70 · 00:42 · PS-104</span></div>
+      <div class="dsty"><span class="dstl">--disp · Space Grotesk</span><b style="font:700 26px/1.1 var(--disp);letter-spacing:-.035em">Spot the barrier fast</b></div>
+      <div class="dsty"><span class="dstl">--txt · IBM Plex Sans</span><span style="font:400 15px/1.5 var(--txt)">Plain words patients can act on.</span></div>
+      <div class="dsty"><span class="dstl">--mono · IBM Plex Mono</span><span style="font:500 13px var(--mono);letter-spacing:.06em;text-transform:uppercase">Trust 70 · 00:42 · PS-104</span></div>
     </section>
     <section class="dss"><h3><i>03</i>Shape &amp; motion</h3>
       <div class="dsrad"><span style="border-radius:999px">pill<small>999</small></span><span style="border-radius:12px">card<small>12</small></span><span style="border-radius:3px">file<small>3</small></span></div>
@@ -1440,11 +1455,11 @@ html.a11y .quntimed{display:inline-flex}
     </section>
     <section class="dss dswide"><h3><i>04</i>Components</h3>
       <div class="dscomp">
-        <div class="dsc"><span class="tl">Actions</span><div class="dsrow"><button class="btn pri" type="button" tabindex="-1">Next caller</button><button class="btn" type="button" tabindex="-1">Replay</button></div></div>
-        <div class="dsc dsspan"><span class="tl">Barrier icons</span><div class="dsico" id="dsico"></div></div>
-        <div class="dsc"><span class="tl">Feedback</span><div class="dsrow" id="dsfb"></div></div>
-        <div class="dsc"><span class="tl">Compliance flag states</span><div class="dsrow"><span class="flags" aria-hidden="true"><i><svg viewBox="0 0 28 26" aria-hidden="true"><path class="tb" d="M14 2.2 26.3 23.6H1.7z"/><path class="tx" d="M14 9.5v6.3"/><circle class="td" cx="14" cy="19.6" r="1.5"/></svg></i><i class="on"><svg viewBox="0 0 28 26" aria-hidden="true"><path class="tb" d="M14 2.2 26.3 23.6H1.7z"/><path class="tx" d="M14 9.5v6.3"/><circle class="td" cx="14" cy="19.6" r="1.5"/></svg></i><span class="flags fail"><i class="on"><svg viewBox="0 0 28 26" aria-hidden="true"><path class="tb" d="M14 2.2 26.3 23.6H1.7z"/><path class="tx" d="M14 9.5v6.3"/><circle class="td" cx="14" cy="19.6" r="1.5"/></svg></i></span></span><span class="tl" style="margin:0">empty · raised · fail</span></div></div>
-        <div class="dsc dsc2"><span class="tl">Trust meter</span><div class="dsmeter"><span><i style="width:28%;--c:var(--red)"></i></span><span><i style="width:55%;--c:var(--warn)"></i></span><span><i style="width:84%;--c:var(--ok)"></i></span></div></div>
+        <div class="dsc"><span class="dstl">Actions</span><div class="dsrow"><button class="btn pri" type="button" tabindex="-1">Next caller</button><button class="btn" type="button" tabindex="-1">Replay</button></div></div>
+        <div class="dsc dsspan"><span class="dstl">Barrier icons</span><div class="dsico" id="dsico"></div></div>
+        <div class="dsc"><span class="dstl">Feedback</span><div class="dsrow" id="dsfb"></div></div>
+        <div class="dsc"><span class="dstl">Compliance flag states</span><div class="dsrow"><span class="flags" aria-hidden="true"><i><svg viewBox="0 0 28 26" aria-hidden="true"><path class="tb" d="M14 2.2 26.3 23.6H1.7z"/><path class="tx" d="M14 9.5v6.3"/><circle class="td" cx="14" cy="19.6" r="1.5"/></svg></i><i class="on"><svg viewBox="0 0 28 26" aria-hidden="true"><path class="tb" d="M14 2.2 26.3 23.6H1.7z"/><path class="tx" d="M14 9.5v6.3"/><circle class="td" cx="14" cy="19.6" r="1.5"/></svg></i><span class="flags fail"><i class="on"><svg viewBox="0 0 28 26" aria-hidden="true"><path class="tb" d="M14 2.2 26.3 23.6H1.7z"/><path class="tx" d="M14 9.5v6.3"/><circle class="td" cx="14" cy="19.6" r="1.5"/></svg></i></span></span><span class="dstl" style="margin:0">empty · raised · fail</span></div></div>
+        <div class="dsc dsc2"><span class="dstl">Trust meter</span><div class="dsmeter"><span><i style="width:28%;--c:var(--red)"></i></span><span><i style="width:55%;--c:var(--warn)"></i></span><span><i style="width:84%;--c:var(--ok)"></i></span></div></div>
       </div>
     </section>
     <section class="dss dswide"><h3><i>05</i>Reusable patterns</h3><div class="dspat"><span>Caller card + drop slot</span><span>Live call + patient file</span><span>Coach feedback</span><span>Timed final check</span><span>Results tiles</span><span>Designer lens notes</span></div></section>
@@ -1624,7 +1639,7 @@ function openDS() {
   if (!d.dataset.built) {
     $('#dssw').innerHTML = DSW.map(([v, r, fb]) => `<span class="sw2"><i style="background:var(${v}${fb ? ',' + fb : ''})"></i><b>${v}</b><small>${r}</small><em></em></span>`).join('');
     $('#dsico').innerHTML = CATS.map((c, k) => `<span title="${c}">${SVG(CATI[k], 20)}<small>${c}</small></span>`).join('');
-    $('#dsfb').innerHTML = MARK('ok') + MARK('mid') + MARK('no') + '<span class="tl" style="margin:0">strong · partial · risky</span>';
+    $('#dsfb').innerHTML = MARK('ok') + MARK('mid') + MARK('no') + '<span class="dstl" style="margin:0">strong · partial · risky</span>';
     $('#dsmo').onclick = () => { const b = $('#dsmo'); b.classList.remove('play'); void b.offsetWidth; b.classList.add('play'); };
     $('#dscopy').onclick = async () => { const cs = getComputedStyle(document.documentElement); const txt = ':root{\n' + ['--red','--redt','--ink','--mut','--surf','--card','--line','--ok','--warn','--ease','--spring','--disp','--txt','--mono'].map(v => '  ' + v + ': ' + cs.getPropertyValue(v).trim() + ';').join('\n') + '\n}'; try { await navigator.clipboard.writeText(txt); toast('Design tokens copied'); } catch (e) { toast('Copy not available here'); } };
     $('#dsx').onclick = () => d.close();
