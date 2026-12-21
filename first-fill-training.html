@@ -846,7 +846,7 @@ h3{font-weight:600;letter-spacing:-.015em}
 .cats.chipsd button.drag:hover{animation-play-state:paused;border-color:var(--red)}
 .cats.chipsd button.dragging{cursor:grabbing;animation:none;z-index:30;border-color:var(--red);background:var(--card);box-shadow:0 22px 40px -14px rgb(20 30 50/.55);transition:none}
 .is-dragging .cats.chipsd button.drag:not(.dragging){opacity:.55;animation-play-state:paused}
-@keyframes qfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes qfloat{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-5px,0)}}
 .cats.chipsd .good{background:var(--okfill);border-color:var(--okfill);color:#fff}.cats.chipsd .good svg{color:#fff}
 .cats.chipsd .bad{background:var(--redbg);border-color:var(--red);color:var(--redt)}
 /* answer tray: draggable tokens read as "pick me up", apart from the page's cards */
@@ -857,7 +857,16 @@ h3{font-weight:600;letter-spacing:-.015em}
 .cats.chipsd button.drag:hover svg,.cats.chipsd button.drag:active svg,.cats.chipsd button.dragging svg{color:#fff}
 
 .cats.chipsd button.drag:focus-visible{outline:3px solid color-mix(in srgb,var(--red) 45%,transparent);outline-offset:2px}
-.cats.chipsd button.dragging{background:var(--red);color:#fff;border-color:var(--red);box-shadow:0 24px 40px -14px rgb(224 35 78/.5),0 6px 12px rgb(20 30 50/.12)}
+/* the shadow is its own still layer under the token, so only the token's transform animates (keeps the text smooth) */
+.tok{position:relative;display:flex;min-width:0}
+.tok::before{content:"";position:absolute;inset:6px 5px -7px;border-radius:999px;background:light-dark(rgb(20 30 50/.36),rgb(0 0 0/.7));filter:blur(2.5px);opacity:0;transition:opacity .15s;pointer-events:none}
+.tok:has(.drag)::before{opacity:1}
+.is-dragging .tok:has(.drag)::before{opacity:.4}
+.tok:has(.drag:active)::before,.is-dragging .tok:has(.dragging)::before{opacity:0}
+.cats.chipsd .tok button{flex:1 1 auto;min-width:0}
+.cats.chipsd button.drag{will-change:transform;box-shadow:inset 0 -2px 0 color-mix(in srgb,var(--red) 10%,transparent)}
+.cats.chipsd button.dragging{background:var(--red);color:#fff;border-color:var(--red)}
+.cats.chipsd button.drag:active,.cats.chipsd button.dragging{box-shadow:none!important}
 .cats.chipsd .good,.cats.chipsd .bad{box-shadow:none}
 .cats.chipsd button:disabled:not(.good):not(.bad){opacity:.6;box-shadow:none}
 @media(max-width:620px){.cats.chipsd{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:10px}.cats.chipsd button{flex:0 1 auto;min-width:0;padding:6px 14px;font-size:14px;white-space:nowrap}}
@@ -1951,7 +1960,7 @@ function renderSort() {
     return;
   }
   const q = SORT[st.i];
-  el.innerHTML = pips + `<p class="mut small sorthd"><span id="sortstk">${STREAK(streakOf(st.res.slice(0, st.i)))}</span></p><div class="quote"><span class="qn">Caller <b>${st.i + 1}</b> of ${SORT.length}</span><span class="qav" role="img" aria-label="Caller"></span><span class="q">${esc(q[0])}</span><div class="qrow"><span class="qslot" aria-hidden="true"><span class="qsl"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>Drop answer here</span></span><button class="btn pri qnext" id="sortnext" disabled>${st.i === SORT.length - 1 ? 'See results' : 'Next caller'}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div><p class="draghint"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>Drag a barrier onto the call, or tap one</p><div class="cats chipsd" role="group" aria-label="Barrier type">${CATS.map((c, k) => `<button class="drag" data-k="${k}" style="--d:${(k * .37).toFixed(2)}s">${SVG(CATI[k], 18)}<span>${c}</span></button>`).join('')}</div><div id="sortfb" aria-live="polite"></div>`;
+  el.innerHTML = pips + `<p class="mut small sorthd"><span id="sortstk">${STREAK(streakOf(st.res.slice(0, st.i)))}</span></p><div class="quote"><span class="qn">Caller <b>${st.i + 1}</b> of ${SORT.length}</span><span class="qav" role="img" aria-label="Caller"></span><span class="q">${esc(q[0])}</span><div class="qrow"><span class="qslot" aria-hidden="true"><span class="qsl"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>Drop answer here</span></span><button class="btn pri qnext" id="sortnext" disabled>${st.i === SORT.length - 1 ? 'See results' : 'Next caller'}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div><p class="draghint"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>Drag a barrier onto the call, or tap one</p><div class="cats chipsd" role="group" aria-label="Barrier type">${CATS.map((c, k) => `<span class="tok"><button class="drag" data-k="${k}" style="--d:${(k * .37).toFixed(2)}s">${SVG(CATI[k], 18)}<span>${c}</span></button></span>`).join('')}</div><div id="sortfb" aria-live="polite"></div>`;
   speakAll(el, 120);
   $$('.cats button', el).forEach(b => dragTo(b, '.qslot', () => answer(b)));
   $('.cats', el).onclick = e => { const b = e.target.closest('button'); if (!b || b.disabled || b._nc > Date.now()) return; answer(b); };
