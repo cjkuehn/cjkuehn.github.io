@@ -736,9 +736,10 @@ button{cursor:pointer;border:0;background:none;padding:0}
 @keyframes nodePulse{0%{opacity:.45;transform:scale(1)}70%,100%{opacity:0;transform:scale(2.6)}}
 .map-zoom{position:absolute;right:10px;top:10px;display:grid;gap:6px;z-index:3}
 .map-zoom .icon-btn{width:36px;height:36px;border-radius:12px}
-.map-segs{position:absolute;left:10px;right:56px;bottom:10px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;z-index:3}
+/* runs edge to edge: four regions fit whole and the fifth peeks in under a fade (--fl/--fr, set on scroll) */
+.map-segs{--fl:0px;--fr:20px;position:absolute;left:0;right:0;bottom:2px;display:flex;gap:5px;padding:8px 10px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;z-index:3;-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--fl),#000 calc(100% - var(--fr)),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--fl),#000 calc(100% - var(--fr)),transparent)}
 .map-segs::-webkit-scrollbar{display:none}
-.map-segs button{flex:none;height:30px;padding:0 11px;border-radius:999px;font-size:12px;font-weight:700;background:var(--a-glass);color:var(--a-ink-2);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:var(--a-shadow);transition:background .25s,color .25s,transform .3s var(--ease-back)}
+.map-segs button{flex:none;height:30px;padding:0 9px;border-radius:999px;font-size:12px;font-weight:700;background:var(--a-glass);color:var(--a-ink-2);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:var(--a-shadow);transition:background .25s,color .25s,transform .3s var(--ease-back)}
 .map-segs button:hover{transform:translateY(-2px);color:var(--a-ink)}
 .map-segs button[aria-pressed="true"]{background:var(--a-ink);color:var(--a-surface)}
 .map-legend{position:absolute;right:56px;top:12px;z-index:3;font-size:10.5px;color:var(--a-ink-3);display:grid;gap:3px;background:var(--a-glass);padding:7px 9px;border-radius:12px;backdrop-filter:blur(8px)}
@@ -2499,9 +2500,14 @@ SCREENS.explore = (app, el)=>{
     const pad=30, x0=Math.min(...xs)-pad, x1=Math.max(...xs)+pad, y0=Math.min(...ys)-pad, y1=Math.max(...ys)+pad+26;
     let w=x1-x0, h=y1-y0; if(w/h<VW/VH) w=h*VW/VH; else h=w*VH/VW; if(w<140){ w=140; h=w*VH/VW; }
     return {x:(x0+x1)/2-w/2, y:(y0+y1)/2-h/2, w, h}; };
-  $$(el,'.map-segs button').forEach(b=>b.onclick=()=>{ $$(el,'.map-segs button').forEach(x=>x.setAttribute('aria-pressed',x===b)); const [a,c]=b.dataset.seg.split(',').map(Number); animVB(a===-999?{...HOME}:fitMiles(a,c)); hidePrev(); });
+  const segRow=$(el,'.map-segs');
+  const segFade=()=>{ const l=segRow.scrollLeft, r=segRow.scrollWidth-segRow.clientWidth-l; segRow.style.setProperty('--fl',clamp(l,0,20)+'px'); segRow.style.setProperty('--fr',(segRow.clientWidth?clamp(r,0,20):20)+'px'); };
+  segRow.addEventListener('scroll',segFade,{passive:true});
+  /* centre the picked region so its neighbours come into view */
+  const pickSeg=b=>{ $$(segRow,'button').forEach(x=>x.setAttribute('aria-pressed',x===b)); segRow.scrollTo({left:b.offsetLeft-segRow.clientWidth/2+b.offsetWidth/2,behavior:REDUCED.matches?'auto':'smooth'}); };
+  $$(segRow,'button').forEach(b=>b.onclick=()=>{ pickSeg(b); const [a,c]=b.dataset.seg.split(',').map(Number); animVB(a===-999?{...HOME}:fitMiles(a,c)); hidePrev(); });
   const zoomBy = (k, cx=vb.x+vb.w/2, cy=vb.y+vb.h/2)=>{ const w=clamp(vb.w*k,70,900), h=w*VH/VW; return {x:cx-(cx-vb.x)*(w/vb.w), y:cy-(cy-vb.y)*(h/vb.h), w, h}; };
-  $$(el,'[data-z]').forEach(b=>b.onclick=()=>{ hidePrev(); if(b.dataset.z==='fit'){ animVB({...HOME}); $$(el,'.map-segs button').forEach((x,i)=>x.setAttribute('aria-pressed',i===0)); } else animVB(zoomBy(b.dataset.z==='in'?.6:1.6)); });
+  $$(el,'[data-z]').forEach(b=>b.onclick=()=>{ hidePrev(); if(b.dataset.z==='fit'){ animVB({...HOME}); pickSeg(segRow.children[0]); } else animVB(zoomBy(b.dataset.z==='in'?.6:1.6)); });
   svg.addEventListener('wheel', e=>{ if(!e.ctrlKey && !e.metaKey) return; e.preventDefault(); const r=box.getBoundingClientRect(); const cx=vb.x+(e.clientX-r.left)/r.width*vb.w, cy=vb.y+(e.clientY-r.top)/r.height*vb.h; vbTw&&vbTw.stop(); setVB(zoomBy(e.deltaY>0?1.12:.89,cx,cy),true); hidePrev(); clearTimeout(wheelT); wheelT=setTimeout(()=>setVB(vb),160); },{passive:false});
   let drag=null, dragged=false, quietUntil=0, panRaf=0;
   /* A press anywhere can pan, pins included: a pin press only becomes a pan once the pointer has really moved, so a
