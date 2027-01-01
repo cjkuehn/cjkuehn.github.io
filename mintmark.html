@@ -2808,8 +2808,9 @@ body.rm .medal .draw{animation:none!important;stroke-dasharray:none!important}
 .aid svg{width:26px;height:26px;fill:none;stroke:#0B7A8C;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .aid b{display:block;font:700 16.5px/1.3 var(--font-body);color:#24144F}.aid p{margin:1px 0 0;font-size:15.5px;line-height:1.35;color:#4A4266;text-wrap:pretty}
 #stage #sec-aid{position:relative}/* same button as Open Alert (.btn.sm.pri), in teal */
-#stage #copyaid{position:absolute;z-index:3;top:11px;right:15px;min-width:88px;gap:6px;margin:0;background:#0B7285;border-color:#0B7285;box-shadow:0 2px 8px rgba(11,114,133,.28)}#stage #copyaid:hover{background:#095F70}#stage #copyaid svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#stage #printaid{position:absolute;z-index:3;top:11px;right:15px;min-width:88px;gap:6px;margin:0;background:#0B7285;border-color:#0B7285;box-shadow:0 2px 8px rgba(11,114,133,.28)}#stage #printaid:hover{background:#095F70}#stage #printaid svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 
+#printaid i{font-style:normal}@media (max-width:600px){#printaid i{display:none}}
 /* case review: the three alerts sit straight on the page */
 .rvh{opacity:0!important}
 .rvws{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:30px 0 34px}
@@ -4666,7 +4667,7 @@ STAGES[4] = {
         { k: 's', l: 'Strength', q: 'Your case strength on each alert, out of 100.', body: () => hbars({ title: 'Case strength by alert', cats: ['Brightwater', 'Halloran', 'Northgate'], series: [{ l: 'Case strength', c: CHX.vi, vals: [strength(1), strength(2), strength(3)] }], max: 100, step: 25, fmt: v => String(Math.round(v)), go: 1 }) },
         { k: 'e', l: 'Evidence', q: 'How much of the right evidence you used on each alert.', body: () => hbars({ title: 'Evidence quality by alert', cats: ['Brightwater', 'Halloran', 'Northgate'], series: [{ l: 'Right evidence used', c: CHX.cy, vals: [a1Evidence() * 100, a2Evidence() * 100, a3Evidence() * 100] }], max: 100, step: 25, fmt: v => Math.round(v) + '%', go: 1 }) }
       ])}
-      <div class="card fr blue" id="sec-aid"><h3>Job aid: Key takeaways</h3><ul class="aid">${JOBAID.split('\n').filter(l => l.startsWith('•')).map((l, i) => { const k = l.indexOf(': '), x = l.slice(k + 2); return `<li><svg viewBox="0 0 24 24" aria-hidden="true">${AIDIC[i]}</svg><div><b>${esc(l.slice(2, k))}</b><span class="sr">: </span><p>${esc(x[0].toUpperCase() + x.slice(1))}</p></div></li>`; }).join('')}</ul><button class="btn sm pri" data-act="copyaid" id="copyaid" aria-label="Copy takeaways"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.500" y="8.500" width="12" height="12" rx="2.500"/><path d="M15.500 5.500V5A1.500 1.500 0 0 0 14 3.500H5A1.500 1.500 0 0 0 3.500 5v9A1.500 1.500 0 0 0 5 15.500h.5"/></svg>Copy</button></div>
+      <div class="card fr blue" id="sec-aid"><h3>Job aid: Key takeaways</h3><ul class="aid">${JOBAID.split('\n').filter(l => l.startsWith('•')).map((l, i) => { const k = l.indexOf(': '), x = l.slice(k + 2); return `<li><svg viewBox="0 0 24 24" aria-hidden="true">${AIDIC[i]}</svg><div><b>${esc(l.slice(2, k))}</b><span class="sr">: </span><p>${esc(x[0].toUpperCase() + x.slice(1))}</p></div></li>`; }).join('')}</ul><button class="btn sm pri" data-act="printaid" id="printaid" aria-label="Print job aid"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8.500V3.500h10v5M7 17.500H5A1.500 1.500 0 0 1 3.500 16v-6A1.500 1.500 0 0 1 5 8.500h14a1.500 1.500 0 0 1 1.500 1.500v6a1.500 1.500 0 0 1-1.500 1.500h-2M7 14h10v6.500H7z"/></svg><span>Print<i> job aid</i></span></button></div>
     </div>
     <div class="grid revrate" style="margin-top:16px">
       <div class="card fr blue two" id="sec-conf1"><div class="cardhead">${stepIcon('t-violet', gaugeIcon(S.conf1), false)}<h3>Rate your shift</h3><span class="pill ${c1 && S.useful ? 'ok' : ''}">${(c1 ? 1 : 0) + (S.useful ? 1 : 0)} of 2</span></div>
@@ -5085,10 +5086,82 @@ function react(el, kind, text) {
   if (rm() || !el) return; el.classList.add('fb-' + kind);
   if (text) floatAt(el, text, { ok: '#0F6E3D', part: '#8A5A00', bad: '#AE2F2F' }[kind]);
 }
-function copyText(t, btn) {
-  const done = () => { toast('Copied to clipboard'); if (btn && !btn.classList.contains('did')) { const o = btn.innerHTML; btn.classList.add('did'); btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg>Copied'; setTimeout(() => { btn.innerHTML = o; btn.classList.remove('did'); }, 1600); } };
+function copyText(t, btn, msg = 'Copied to clipboard') {
+  const done = () => { toast(msg); if (btn && !btn.classList.contains('did')) { const o = btn.innerHTML; btn.classList.add('did'); btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg>Copied'; setTimeout(() => { btn.innerHTML = o; btn.classList.remove('did'); }, 1600); } };
   const fallback = () => { const ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (e) { toast('Copy failed. Select the text manually.'); } ta.remove(); };
   if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(done, fallback); else fallback();
+}
+/* ---- Print job aid: one low-ink US Letter page, black on white. In a browser it opens the print window (printSheet). Inside a
+   claude.ai artifact window.print is blocked, so there it saves a PDF instead (aidPDF): the page drawn at 300 dpi with the
+   same words under it as invisible text, so it can be searched and read aloud. Units below are points. ---- */
+const inArtifact = !!(window.claude && claude.use), saver = inArtifact ? claude.use('downloads').catch(() => null) : null;
+const aidItems = () => JOBAID.split('\n').filter(l => l.startsWith('•')).map(l => { const k = l.indexOf(': '), x = l.slice(k + 2); return [l.slice(2, k), x[0].toUpperCase() + x.slice(1) + '.']; });
+const svgImg = async s => { const i = new Image(); i.src = 'data:image/svg+xml,' + encodeURIComponent(s); await i.decode(); return i; };
+async function drawAid(live) {   /* live: leave the words off the picture; printSheet sets them as real text */
+  const K = 300 / 72, W = 612, H = 792, M = 54, cv = document.createElement('canvas'), c = cv.getContext('2d'), words = [];
+  const fam = v => getComputedStyle(document.body).getPropertyValue(v).trim(), D = fam('--font-display'), B = fam('--font-body');
+  const F = { brand: '600 16px Outfit, sans-serif', bank: '700 10.5px Playfair, serif', h: `400 26px ${D}`, sub: `400 11px ${B}`, k: `400 15px ${D}`, p: `400 11px ${B}`, foot: `400 8.5px ${B}` };
+  await Promise.all(Object.values(F).map(x => document.fonts.load(x, 'Mintmark').catch(() => 0)));
+  cv.width = W * K; cv.height = H * K; c.scale(K, K); c.fillStyle = '#fff'; c.fillRect(0, 0, W, H);
+  const text = (s, x, y, f, col, right) => { c.font = F[f]; c.fillStyle = col; const w = c.measureText(s).width; if (right) x -= w; if (!live) c.fillText(s, x, y); words.push([s, x, y, parseFloat(F[f].split(' ')[1]), w, F[f], col]); };
+  const wrap = (s, w, f) => { c.font = F[f]; const out = ['']; s.split(' ').forEach(q => { const n = (out[out.length - 1] + ' ' + q).trim(); if (c.measureText(n).width > w) out.push(q); else out[out.length - 1] = n; }); return out; };
+  const art = new XMLSerializer().serializeToString($('#logo').closest('svg')).replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '');
+  c.drawImage(await svgImg(`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 100 100">${art}<use href="#logo" width="100" height="100"/></svg>`), M, 44, 24, 24);
+  text('Mintmark', M + 32, 61.5, 'brand', '#1A1A1A'); text('Allegheny Ridge Bank', W - M, 60, 'bank', '#1A1A1A', 1);
+  text('Key takeaways', M, 116, 'h', '#1A1A1A'); text('Job aid: what to remember when an alert lands on your desk', M, 134, 'sub', '#444444');
+  const items = aidItems(), top = 154, rh = 70;
+  for (let i = 0; i < items.length; i++) {
+    const y = top + i * rh, mid = y + rh / 2, lines = wrap(items[i][1], W - 2 * M - 46, 'p'), t0 = mid - (17 + lines.length * 15) / 2;
+    c.fillStyle = '#BDBDBD'; c.fillRect(M, y, W - 2 * M, .75);
+    c.drawImage(await svgImg(`<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${AIDIC[i]}</svg>`), M + 3, mid - 12, 24, 24);
+    text(items[i][0], M + 46, t0 + 12.5, 'k', '#1A1A1A'); lines.forEach((s, j) => text(s, M + 46, t0 + 28.5 + j * 15, 'p', '#333333'));
+  }
+  c.fillStyle = '#BDBDBD'; c.fillRect(M, top + items.length * rh, W - 2 * M, .75);
+  text('Fictional bank and customers. Simplified for training; not legal guidance.', M, 738, 'foot', '#595959');
+  return { cv, words, W, H };
+}
+async function aidPDF() {
+  const { cv, words, W, H } = await drawAid(), enc = s => Uint8Array.from(s, ch => ch.charCodeAt(0) & 255), w = cv.width, h = cv.height;
+  let img, filter;
+  if (window.CompressionStream) {   /* lossless, so small type stays crisp */
+    const px = cv.getContext('2d').getImageData(0, 0, w, h).data, rgb = new Uint8Array(w * h * 3); for (let i = 0, j = 0; i < px.length; i += 4) { rgb[j++] = px[i]; rgb[j++] = px[i + 1]; rgb[j++] = px[i + 2]; }
+    img = new Uint8Array(await new Response(new Blob([rgb]).stream().pipeThrough(new CompressionStream('deflate'))).arrayBuffer()); filter = 'FlateDecode';
+  } else { img = enc(atob(cv.toDataURL('image/jpeg', .95).split(',')[1])); filter = 'DCTDecode'; }
+  /* each word run is stretched to the width it has on the page, so selecting text lands on the right words */
+  const m = document.createElement('canvas').getContext('2d'), layer = words.map(([s, x, y, z, tw]) => { m.font = z + 'px Helvetica, Arial, sans-serif'; return `/F1 ${z} Tf ${(tw / m.measureText(s).width * 100).toFixed(1)} Tz 1 0 0 1 ${x.toFixed(1)} ${(H - y).toFixed(1)} Tm (${s.replace(/[\\()]/g, '\\$&')} ) Tj`; }).join('\n');
+  const body = `q ${W} 0 0 ${H} 0 0 cm /Im Do Q\nBT 3 Tr\n${layer}\nET`, parts = [enc('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n')], at = []; let len = parts[0].length;
+  const put = b => { parts.push(b); len += b.length; }, obj = (d, stream) => { at.push(len); put(enc(`${at.length} 0 obj\n${d}\n`)); if (stream) { put(enc('stream\n')); put(stream); put(enc('\nendstream\n')); } put(enc('endobj\n')); };
+  obj('<< /Type /Catalog /Pages 2 0 R /Lang (en-US) /ViewerPreferences << /DisplayDocTitle true >> >>');
+  obj('<< /Type /Pages /Kids [3 0 R] /Count 1 >>');
+  obj(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /F1 4 0 R >> /XObject << /Im 6 0 R >> >> /Contents 5 0 R >>`);
+  obj('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
+  const b = enc(body); obj(`<< /Length ${b.length} >>`, b);
+  obj(`<< /Type /XObject /Subtype /Image /Width ${w} /Height ${h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /${filter} /Length ${img.length} >>`, img);
+  obj('<< /Title (Mintmark job aid: Key takeaways) /Creator (Mintmark) >>');
+  const x = len; put(enc(`xref\n0 ${at.length + 1}\n0000000000 65535 f \n${at.map(n => String(n).padStart(10, '0') + ' 00000 n \n').join('')}trailer\n<< /Size ${at.length + 1} /Root 1 0 R /Info 7 0 R >>\nstartxref\n${x}\n%%EOF`));
+  return new Blob(parts, { type: 'application/pdf' });
+}
+async function printSheet() {
+  const { cv, words, W, H } = await drawAid(true), q = s => esc(s).replace(/"/g, '&quot;'), old = document.title;
+  const el = document.createElement('div'), st = document.createElement('style'); el.id = 'aidsheet';
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}"><image href="${cv.toDataURL('image/png')}" width="${W}" height="${H}"/>${words.map(([s, x, y, , w, f, col]) => `<text x="${x}" y="${y}" fill="${col}" textLength="${w}" style="font:${q(f)}">${esc(s)}</text>`).join('')}</svg>`;
+  st.textContent = '#aidsheet{display:none}@media print{@page{margin:0}html,body{all:unset;display:block;background:#fff}body>*{display:none!important}body>#aidsheet{display:block!important}#aidsheet svg{display:block;width:100vw;height:99.5vh}}';
+  document.head.append(st); document.body.append(el);
+  const i = new Image(); i.src = el.querySelector('image').getAttribute('href'); await i.decode();
+  addEventListener('afterprint', () => setTimeout(() => { el.remove(); st.remove(); document.title = old; }, 500), { once: true });
+  document.title = 'Mintmark job aid'; window.print();
+}
+let aidBusy = false;
+async function printAid(btn) {
+  if (aidBusy) return; aidBusy = true; btn.setAttribute('aria-busy', 'true');
+  try {
+    if (!inArtifact) { await printSheet(); return; }
+    const dl = await Promise.race([saver, new Promise(r => setTimeout(r, 4000, null))]);
+    if (!dl) { copyText(JOBAID, null, 'PDFs can\'t be saved in this view, so the takeaways were copied instead'); return; }
+    await dl.save({ filename: 'Mintmark-job-aid.pdf', data: await aidPDF() });
+    toast('Job aid PDF saved. Open it to print.');
+  } catch (e) { if (!e || e.code !== 'declined') toast('The job aid couldn\'t be prepared. Please try again.'); }
+  finally { aidBusy = false; btn.removeAttribute('aria-busy'); }
 }
 const ACT = {
   sayall: () => sayAll(),
@@ -5139,7 +5212,7 @@ const ACT = {
   a3submit: (v, el) => checkSeal(el, () => { const s = S.a3; if (s.rubric || SLOTS.some(k => !s.slots[k])) return; fx.add('check'); const r = s.rubric = scoreReport(); SLOTS.forEach(k => { const c = A3CHIPS.find(c => c.id === s.slots[k]); award('ch:' + k, c && c.slot === k ? 10 : 0); }); award('rb', r.n * 15); focusFallback = '#rubric'; save(); render(); if (!rm()) revealReport(r); announce(`Report checked. ${r.nParts} of 5 facts matched correctly, ${r.n} of 3 quality checks passed.`); }),
   /* shown in place, without a re-render, so nothing else on the page moves */
   judith: (v, el) => { const n = +v, on = !jOpen.has(n), w = el.closest('.jpan'); jOpen[on ? 'add' : 'delete'](n); el.setAttribute('aria-expanded', on); w.classList.toggle('on', on); w.classList.toggle('say', on); },
-  copyaid: (v, el) => copyText(JOBAID, el),
+  printaid: (v, el) => printAid(el),
   policy: () => policyDrawer(),
   restartQ: () => $('#rstDlg').showModal(),
   jump: v => { closeDrawer(); go(+v); },
@@ -5149,7 +5222,7 @@ let popKey = null;
 $('#main').addEventListener('click', e => {
   const t = e.target.closest('[data-act]'); if (!t || t.disabled) return;
   const fn = ACT[t.dataset.act]; if (!fn) return;
-  if (!/^(goto|note|copyaid|restartQ)$/.test(t.dataset.act)) popKey = focusKey(t);
+  if (!/^(goto|note|printaid|restartQ)$/.test(t.dataset.act)) popKey = focusKey(t);
   fn(t.dataset.v, t, e);
 });
 $('#main').addEventListener('change', e => {
